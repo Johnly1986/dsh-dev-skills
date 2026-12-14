@@ -146,6 +146,7 @@ dsh-dev-skills/
 ## 翻译留下的已知取舍
 
 - `seam`、`tracer bullet`、`tight`、`mock`、`lint`、`branch`、`snapshot` 等词保留英文，因为它们在中文技术语料里没有稳定对应概念，翻译会削弱作为锚点的作用。
+- 翻译时优先选用**中文技术语料里的现成概念**作为锚点。验收阶段因先验方向错误而改过的词：`判断题`→`判断性决策`（原词先验是考试是非题）、`冷读`→`零上下文地读`（原词先验是冷读术）、`句柄`→`定位符`（原词先验是 OS 句柄）、`去抖动`→`防抖`、`控制技能`→`操控技能`、`配方`→`操作步骤`、`幸存`→`留存`。
 - `create-verification-skill` 的四个 H2（`Sub-features`、`How to get to it (user POV)`、`Driving it with <harness>`、`Gotchas`）保留英文，因为 SKILL.md 把它们当字面字符串引用。
 - `improve-codebase-architecture` 报告里要求「严格使用」的架构词汇表保留英文，因为它的真源是英文的 `/codebase-design` 技能。
 - `to-spec` 的模板占位符 `<actor>`、`<feature>`、`<benefit>` 译成了 `<角色>`、`<功能>`、`<收益>`，其余 XML 标签名保留英文。
