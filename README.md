@@ -6,7 +6,7 @@
 
 翻译遵守三条约束：不改变原文表述内容、不增加原文没有的内容、Markdown 结构与代码块逐字保留。术语统一按 [docs/术语表.md](docs/术语表.md)。
 
-共 **15 个**技能：14 个按规划移植，另加 `grilling`——它是 `grill-me` 依赖的原语，没有它 `/grill-me` 只是一个空壳。
+共 **20 个**技能：14 个按规划移植，另加 6 个用来补齐上游的依赖链——`grilling`、`codebase-design`、`domain-modeling`、`writing-for-agents`、`setup-matt-pocock-skills`、`principle-encode-lessons-in-structure`。没有它们，多个技能会在中途调用不存在的技能而空转。
 
 ## 两条主线
 
@@ -48,6 +48,9 @@
 | `sharpen` | 用户 `/sharpen` | 把提示词打磨得更深、方法明确、结果可验证 |
 | `to-spec` | 用户 `/to-spec` | 把已讨论清楚的内容整理成正式规格 |
 | `to-tickets` | 用户 `/to-tickets` | 拆成工作量合适、依赖明确的任务 |
+| `domain-modeling` | 模型 / 用户 `/domain-modeling` | 主动打磨领域模型：挑战术语、写词汇表、按条件写 ADR |
+| `codebase-design` | 模型 / 用户 `/codebase-design` | 深模块词汇表：module / interface / depth / seam / adapter / leverage / locality |
+| `setup-matt-pocock-skills` | 用户 `/setup-matt-pocock-skills` | 每仓库一次：配置 issue 跟踪器、分诊标签、领域文档布局 |
 
 ### 计划实施
 
@@ -60,26 +63,23 @@
 | `correct` | 用户 `/correct` | 把反复犯的错误变成可强制执行的约束 |
 | `retro` | 用户 `/retro` | 复盘会话，改善后续工作的环境和方法 |
 | `no-prose` | 用户 `/no-prose` | 审查给 AI 的文档，把能强制的规则变成程序约束 |
+| `writing-for-agents` | 模型 / 用户 `/writing-for-agents` | 写 agent 消费的文档的方法论：上下文指针、两种负载、信息层级、完成标准、剪枝 |
+| `principle-encode-lessons-in-structure` | 模型 / 用户 | 把教训编码进结构，而不是写进说明文字 |
 | `improve-codebase-architecture` | 用户 `/improve-codebase-architecture` | 找值得改进的代码结构并讨论重构方向 |
 
-13 个是「仅用户触发」，只有输入 `/名字` 才会运行；`tdd` 是模型可触发的。
+15 个是「仅用户触发」，只有输入 `/名字` 才会运行；`grilling`、`tdd`、`codebase-design`、`domain-modeling`、`writing-for-agents` 是模型可触发的，因为它们是被其他技能调用的共享纪律。
 
-`grilling` 和 `tdd` 是模型可触发的，因为它们是被其他技能调用的原语。`grill-me` 是 `grilling` 的 7 行包装：它自己不含任何访谈逻辑，只负责把 `grilling` 调起来。
+`grill-me` 是 `grilling` 的 7 行包装：它自己不含任何访谈逻辑，只负责把 `grilling` 调起来。
 
 ## 仍然存在的断链
 
-`grilling` 补上之后，`grill-me` 可以正常工作。下面这些引用仍指向**本仓库不存在的技能或配置**：
+**一条真断链**：`no-prose` 第 3 步引用 `../poteto-mode/playbooks/eval.md` 和 `poteto-mode` 技能，而 `poteto-mode` 不在仓库里。
 
-| 技能 | 断链 | 后果 |
-| --- | --- | --- |
-| `to-spec` | 依赖 issue tracker 和 `/setup-matt-pocock-skills` | 没有配置 tracker 时会让用户去跑一个不存在的命令 |
-| `to-tickets` | 同上 | 同上 |
-| `tdd` | 引用 `codebase-design` | 只在讨论接口形状时落空，红-绿主线不受影响 |
-| `retro` | 引用 `writing-for-agents` | 第一步就找不到 |
-| `improve-codebase-architecture` | 引用 `codebase-design`、`domain-modeling` | 词汇表和领域建模环节会落空；`grilling` 已可用 |
-| `no-prose` | 引用 `principle-encode-lessons-in-structure` 和 `poteto-mode` | 第 2、3 步会落空 |
+上游 `poteto-mode` 是一个 60 KB 的编排系统（22 个 playbook + 1 个 reference + TypeScript/shell 脚本），远超 `no-prose` 实际需要的那个 4 KB 的 eval playbook。是否整体引入需要单独决定。
 
-实测时，`to-spec` 和 `to-tickets` 的子代理都按技能要求把断链报告给了用户，没有自行发明替代流程。
+**一处上游自相矛盾**：`no-prose` 第 2 步要求「先应用 `principle-encode-lessons-in-structure` 技能」，但这个技能在上游带 `disable-model-invocation: true`——只有人输入 `/名字` 才能触发，`no-prose` 调不到它。这是上游的设计冲突，不是翻译或安装问题。要么接受这一步落空，要么去掉那个 frontmatter 字段（后者会改动上游设计，需要单独决定）。
+
+**散文提及，不是断链**：`setup-matt-pocock-skills` 的模板文件里会提到 `/triage`、`/wayfinder`、`/grill-with-docs`，但那只是说明（「这个配置被 `/triage` 读取」），不是硬调用，缺失时配置照样能正确写入。
 
 ## 安装
 
@@ -118,6 +118,11 @@ dsh-dev-skills/
 │   ├── grill-me/            SKILL.md + agents/openai.yaml
 │   ├── grilling/            SKILL.md + agents/openai.yaml
 │   ├── reframe/SKILL.md
+│   ├── domain-modeling/     SKILL.md + ADR-FORMAT.md + GLOSSARY-FORMAT.md + agents/
+│   ├── codebase-design/     SKILL.md + DEEPENING.md + DESIGN-IT-TWICE.md + agents/
+│   ├── setup-matt-pocock-skills/  SKILL.md + domain.md + issue-tracker-{github,gitlab,local}.md + triage-labels.md + agents/
+│   ├── writing-for-agents/  SKILL.md + SKILL-MECHANICS.md + agents/
+│   ├── principle-encode-lessons-in-structure/SKILL.md
 │   ├── sharpen/SKILL.md
 │   ├── to-spec/             SKILL.md + agents/openai.yaml
 │   ├── to-tickets/          SKILL.md + agents/openai.yaml
@@ -141,8 +146,8 @@ dsh-dev-skills/
 
 | 技能 | 上游 |
 | --- | --- |
-| `grill-me`、`grilling`、`to-spec`、`to-tickets`、`tdd`、`handoff`、`retro`、`improve-codebase-architecture` | [mattpocock/skills](https://github.com/mattpocock/skills)，MIT，commit `dc4eb4d` |
-| `in-your-own-words`、`reframe`、`sharpen`、`create-verification-skill`、`bro`、`correct`、`no-prose` | [cursor/plugins](https://github.com/cursor/plugins) 的 `pstack/skills`，`main` 分支 |
+| `grill-me`、`grilling`、`to-spec`、`to-tickets`、`tdd`、`handoff`、`retro`、`improve-codebase-architecture`、`domain-modeling`、`codebase-design`、`writing-for-agents`、`setup-matt-pocock-skills` | [mattpocock/skills](https://github.com/mattpocock/skills)，MIT，commit `dc4eb4d` |
+| `in-your-own-words`、`reframe`、`sharpen`、`create-verification-skill`、`bro`、`correct`、`no-prose`、`principle-encode-lessons-in-structure` | [cursor/plugins](https://github.com/cursor/plugins) 的 `pstack/skills`，`main` 分支 |
 
 这批文件是上游的**中文译本**，属于衍生作品。
 

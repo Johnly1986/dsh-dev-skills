@@ -1,0 +1,5 @@
+interface:
+  display_name: "设置 Matt Pocock 技能"
+  short_description: "为这些技能配置仓库"
+policy:
+  allow_implicit_invocation: false
