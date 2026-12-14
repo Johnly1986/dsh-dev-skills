@@ -1,49 +1,18 @@
 ---
 name: handoff
-description: "把当前工作整理成交接材料，让新会话或另一个 Agent 快速接手。当用户输入 /handoff，或要开新会话、换 agent、把任务交给别人时使用。"
+description: Compact the current conversation into a handoff document for another agent to pick up.
+argument-hint: "What will the next session be used for?"
 disable-model-invocation: true
 ---
 
-# Handoff
+Write a handoff document summarising the current conversation so a fresh agent can continue the work. Save to the temporary directory of the user's OS (`$TMPDIR`, else `/tmp`; `%TEMP%` on Windows) - not the current workspace.
 
-把当前对话整理成一份交接文档，让一个全新的 agent 能接着做。
+Start the document with the date and time you wrote it, and tell the next agent that every claim was true then but may have moved on: check any state (branches, PRs, issues) before acting on it.
 
-## 规则
+Include a "suggested skills" section in the document, naming which skills the next agent should call the Skill tool for.
 
-- 写到用户操作系统的临时目录（`$TMPDIR`，否则 `/tmp`；Windows 用 `%TEMP%`），**不要**写在当前工作区。
-- 文档开头写**日期和时间**，并告诉下一个 agent：这里每一条在当时为真，但可能已经变了——动手前先核对状态（分支、PR、工单、文件）。
-- **不要重复**已经存在于其他工件里的内容（规格、计划、ADR、工单、提交、diff）。用路径或 URL 引用它们。
-- 脱敏：API key、密码、个人身份信息一律不写。
-- 加一节 **建议技能**，点名下一个 agent 该调用哪些技能。
-- 用户传了参数，就把它当作"下一个会话要做什么"的说明，据此裁剪文档。
+Do not duplicate content already captured in other artifacts (specs, plans, ADRs, issues, commits, diffs). Reference them by path or URL instead.
 
-## 文档结构
+Redact any sensitive information, such as API keys, passwords, or personally identifiable information.
 
-```markdown
-# 交接：<任务>（写于 YYYY-MM-DD HH:MM）
-
-> 写于上述时间。每一条当时为真，动手前请先核对状态。
-
-## 目标
-…
-
-## 当前状态
-- 已完成：…
-- 进行中：…
-- 卡住：…（含证据）
-
-## 关键决策与理由
-…
-
-## 下一步
-1. …
-
-## 需要核对的工件
-- 路径 / URL / 分支 / 提交
-
-## 建议技能
-- /grill-me、/tdd …
-
-## 注意事项
-坑、临时改动、不要动的东西。
-```
+If the user passed arguments, treat them as a description of what the next session will focus on and tailor the doc accordingly.

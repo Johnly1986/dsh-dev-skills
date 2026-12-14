@@ -1,44 +1,16 @@
 ---
 name: reframe
-description: "教用户他正在做的东西在专业领域里叫什么，借用邻近领域的词汇，再用语汇重写需求描述。当用户输入 /reframe，或描述需求时用词不准、方案看起来平庸时使用。"
+description: "Teach the expert words for what the operator is building, borrow words from neighboring fields that solved the same problem, then rewrite their description with them. Use for /reframe."
 disable-model-invocation: true
 ---
 
-# Reframe
+Teach the operator the expert words for what they are building. Start from their own files, code and description, not a summary.
 
-教用户他正在做的东西在专业领域里叫什么。从他自己的文件、代码和描述出发，不要从你的总结出发。
+If their description could name more than one problem, first list the two or three problems it could be, each with the one term that names it and the sign that would tell it apart from the others. Then teach the words for the most likely one and say why you picked it.
 
-## 0. 先判断是不是一个问题
+1. Give 8 to 12 terms, ranked by how much each would change what gets built. For each, give the word and its meaning in one plain sentence, the part of their description it names, one real project, paper or system that uses it that way, with a link, and what it lets them ask an agent for.
+2. Pick 2 or 3 neighboring fields that solved the same shape of problem under other names. For each, say what carries over, where the analogy breaks, and which terms come back.
+3. Name what they didn't mention but should care about.
+4. Rewrite their description with the new words.
 
-如果他的描述可能指向两三个不同的问题，先把这几个问题列出来，每个配一个能命名它的术语，以及一个能把它们区分开的判据。然后按最可能的那个往下讲，并说明你为什么选它。
-
-## 1. 给 8 到 12 个术语
-
-按"这个词会多大程度改变最终做出来的东西"排序。每个术语给：
-
-- 术语本身，和一句大白话解释。
-- 它命名了他描述里的哪一部分。
-- 一个真的这样用它的项目、论文或系统，带链接。
-- 它能让他向 agent 提出什么更准确的要求。
-
-## 2. 找 2 到 3 个邻近领域
-
-这些领域用别的名字解决过同一形状的问题。每个说明：
-
-- 什么可以直接搬过来。
-- 类比在哪里会失效。
-- 哪些术语会回来。
-
-## 3. 说出他没提但应该在意的事
-
-只写在这个领域里确实会咬人的东西，不要凑数。
-
-## 4. 用新词汇重写他的描述
-
-给出一版用新术语重写的需求描述，保留他的原意。
-
-## 规则
-
-- **每个链接都要打开确认**，确认它确实是那样用这个术语的。确认不了的引用直接删掉。
-- 不要凑数，不要用"值得注意的是"这类填充语。
-- 术语要能改变决策。如果一个词只是换了个说法，不会改变做出来的东西，就不要列。
+Open every link and confirm it uses the term that way. Cut any citation you can't confirm. No padding.

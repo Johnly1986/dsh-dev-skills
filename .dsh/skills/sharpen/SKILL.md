@@ -1,53 +1,16 @@
 ---
 name: sharpen
-description: "把普通提示词打磨成更深入、方法明确、结果可验证的任务要求，并用妄想式目标（如 100 倍、减少 50%）逼出非常规解法。当用户输入 /sharpen，或任务描述太浅、结果无法验证时使用。"
+description: "Make a task deeper, not bigger, then rewrite the prompt. Use for /sharpen."
 disable-model-invocation: true
 ---
 
-# Sharpen
+I want a deeper version of this task, not a bigger one. Before rewriting it, do four things:
 
-我要的是这个任务**更深**的版本，不是更大的版本。
+1. Say what a top professional in this field would do here that I'm not asking for.
+2. Name the rawest material they would start from instead of what has already been digested for me.
+3. Name the specific methods and tools they would use.
+4. Say what, other than you or me, would show the result is right.
 
-## 先回答四件事
+Then rewrite my prompt to ask for exactly that.
 
-1. 这个领域的顶尖从业者在这里会做什么，而我现在没有要求？
-2. 他会从什么**最原始的材料**开始，而不是从别人已经替我消化过的二手结论开始？
-3. 他会用哪些**具体的方法和工具**？
-4. 除了你和我，还有什么东西能证明结果是对的？
-
-## 再重写提示词
-
-用这四条重写用户的提示词，让它恰好要求上面那些东西。
-
-重写时必须满足：
-
-- **带一个妄想式目标**：给一个明显过头的量级要求，比如"做到 100 倍的深度""把 X 减少 50%""在零额外依赖的前提下做到 10 倍"。这种目标的作用是逼出非常规解法，不许用"把现有方案再优化一点"糊过去。
-- **要求给出反证**：让 agent 说明，要达到这个妄想目标，哪些现有假设必须不成立。
-- **能实验决定的选择，让 agent 先做原型再推荐**：凡是实验能定的问题，要求它先做一次性原型、观察结果、再给推荐。
-- **实验定不了的选择留给我**：产品取舍、偏好、不可逆决定，写成"列出选项和代价，由我决定"，不要让 agent 替我选。
-- **结果可验证**：写清交付物是什么、怎么检查它对不对。检查方式不能只是"看起来合理"。
-
-## 输出
-
-```markdown
-## 顶尖从业者会多做的一件事
-…
-
-## 他会从什么原始材料开始
-…
-
-## 他会用的方法与工具
-…
-
-## 什么能证明结果是对的
-…
-
-## 重写后的提示词
-> …
-```
-
-## 规则
-
-- 深度不是篇幅。重写后的提示词更长不叫更深；它要求的东西更狠、更有方法、更可验证才叫更深。
-- 不要把任务变大。范围、团队、预算都不许加。
-- 妄想目标要落在**质量、深度、效率**上，不要落在"做更多功能"上。
+Have the rewritten prompt ask the agent to prototype any choice an experiment can settle and recommend an option based on what it observed. Leave product or preference choices that no experiment can settle for me to make.

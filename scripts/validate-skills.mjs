@@ -43,6 +43,7 @@ function asBool(value, key, problems, where, fallback) {
 }
 
 const problems = []
+const notes = []
 const skills = []
 
 if (!existsSync(skillsRoot)) {
@@ -73,7 +74,9 @@ for (const entry of readdirSync(skillsRoot).sort()) {
   }
   const { data, body } = parsed
   for (const key of Object.keys(data)) {
-    if (!ALLOWED.has(key)) problems.push(`${entry}: 未知的 frontmatter 键 ${key}`)
+    // DSH 只读 name / description / whenToUse / metadata / disable-model-invocation / user-invocable，
+    // 其他键会被忽略而不是报错。上游原样文件可能带别的 harness 的键，这里只提示，不算失败。
+    if (!ALLOWED.has(key)) notes.push(`${entry}: DSH 会忽略 frontmatter 键 ${key}`)
   }
   const name = data.name
   if (!name) problems.push(`${entry}: 缺少 name`)
@@ -109,6 +112,11 @@ console.log(`仓库: ${repoRoot}`)
 console.log(`技能数: ${skills.length}`)
 console.log(`模型可触发: ${model.join(', ') || '(无)'}`)
 console.log(`仅用户触发: ${user.filter((n) => !model.includes(n)).join(', ') || '(无)'}`)
+
+if (notes.length) {
+  console.log(`\n提示 ${notes.length} 条（不影响加载）:`)
+  for (const note of notes) console.log(`- ${note}`)
+}
 
 if (problems.length) {
   console.error(`\n发现 ${problems.length} 个问题:`)

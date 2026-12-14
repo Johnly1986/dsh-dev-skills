@@ -1,54 +1,39 @@
 ---
 name: tdd
-description: "用失败测试逐步推动功能实现，建立有意义的行为验证：先确认接缝，先写会红的测试，再写最小实现。当用户要求测试先行地实现功能、修复 bug，或提到红-绿循环、集成测试时使用。"
+description: Test-driven development. Use when the user wants to build features or fix bugs test-first, mentions "red-green-refactor", or wants integration tests.
 ---
 
-# TDD
+# Test-Driven Development
 
-用红-绿循环推动实现。这个技能是规则参考，不是驱动器：循环由你或用户运行。
+TDD is the red → green loop. This skill is the reference that makes that loop produce tests worth keeping: what a good test is, where tests go, the anti-patterns, and the rules of the loop. Every section applies on every cycle: consult them before and during the loop, not after.
 
-## 接缝
+When exploring the codebase, read `GLOSSARY.md` (if it exists) so test names and interface vocabulary match the project's domain language, and respect ADRs in the area you're touching.
 
-测试只放在公共**接缝**上：观察行为、不伸手进内部的边界。
+## What a good test is
 
-- 写测试前先列出候选接缝，让用户确认。
-- 每个候选附一句：**能抓住什么、漏掉什么**。
-- 没有确认的接缝，不写测试。
-- 接口形状本身有疑问时，先和用户把接口定下来，再回到接缝；接口没定不写测试。
+Tests verify behavior through public interfaces, not implementation details. Code can change entirely; tests shouldn't. A good test reads like a specification: "user can checkout with valid cart" tells you exactly what capability exists, and it survives refactors because it doesn't care about internal structure.
 
-## 循环
+See [tests.md](tests.md) for examples and [mocking.md](mocking.md) for mocking guidelines.
 
-1. 选一个接缝、一个行为。
-2. 写一个失败测试。
-3. 运行它，确认它因为**正确的原因**失败（不是语法错、路径错、导入错）。
-4. 写最小实现让它通过。
-5. 跑测试，绿了就重复。
+## Seams: where tests go
 
-规则：
+A **seam** is the public boundary you test at: the interface where you observe behavior without reaching inside. Tests live at seams, never against internals.
 
-- 不预写后面的测试，不做投机功能。
-- 一次一个垂直切片。
-- **重构不属于这个循环**，重构归代码审查阶段。
+**Test only at pre-agreed seams.** Before writing any test, write down the seams under test and confirm them with the user. No test is written at an unconfirmed seam. You can't test everything, so agreeing the seams up front is how testing effort lands on the critical paths and complex logic instead of every edge case.
 
-## 好测试
+Ask: "What's the public interface, and which seams should we test?" Give each proposed seam a one-line note on what it catches and what it misses.
 
-- 通过公共接口验证行为，读起来像规格："用户可以用有效购物车结账"。
-- 期望值来自独立真源：已知字面量、手工算例、规格。**不要用和实现相同的方式重算期望值。**
-- Mock 只在系统边界：外部 API、时间、随机、文件系统。不要 mock 自己的模块。
-- 测试名描述能力，不描述内部函数。
-- **测试必须能失败。** 确认换成错误实现时它会红；任何实现下都通过的断言是 no-op，删掉或加强。
+When the shape of that interface is itself in question (how deep the module is, where the seam belongs, what the interface should expose), call the Skill tool with "codebase-design" for the vocabulary. It is the shared source of the module, interface, depth, seam, adapter, leverage and locality terms, and it is a reference to consult, not a session to run.
 
-## 反模式
+## Anti-patterns
 
-- **实现耦合**：mock 内部协作者、测私有方法、通过数据库旁路验证。特征是重构后行为没变但测试红了。
-- **同义反复**：断言用实现同样的方式算期望值，构造上必然通过。
-- **Mock 漂移**：mock 返回真实依赖永远不会返回的东西。
-- **水平切片**：先写完全部测试，再写实现。批量测试验证的是想象出来的行为。
-- **改测试期望迁就实现**：除非规格真的变了，否则这是掩盖 bug。
+- **Implementation-coupled**: mocks internal collaborators, tests private methods, or verifies through a side channel (querying the database instead of using the interface). The tell: the test breaks when you refactor but behavior hasn't changed.
+- **Tautological**: the assertion recomputes the expected value the way the code does (`expect(add(a, b)).toBe(a + b)`, a snapshot derived by hand the same way, a constant asserted equal to itself), so it passes by construction and can never disagree with the code. Expected values must come from an independent source of truth: a known-good literal, a worked example, the spec.
+- **Mock drift**: a boundary mock returns, raises or writes something the real dependency never would, so the test passes against behaviour that doesn't exist. Take the mock's behaviour from an independent source of truth too: a recorded response, the dependency's docs or types, a contract test.
+- **Horizontal slicing**: writing all tests first, then all implementation. Bulk tests verify _imagined_ behavior: you test the _shape_ of things rather than user-facing behavior, the tests go insensitive to real changes, and you commit to test structure before understanding the implementation. Work in **vertical slices** instead: one test → one implementation → repeat, each test a **tracer bullet** that responds to what the last cycle taught you.
 
-## 完成标准
+## Rules of the loop
 
-- 亲眼看到测试先红，且红的原因正确。
-- 最小实现后测试变绿。
-- 相关测试与类型检查通过。
-- 没有未确认的接缝。
+- **Red before green.** Write the failing test first, then only enough code to pass it. Don't anticipate future tests or add speculative features.
+- **One slice at a time.** One seam, one test, one minimal implementation per cycle.
+- **Refactoring is not part of the loop.** It belongs to the review stage (see the `code-review` skill), not the red → green implementation cycle.

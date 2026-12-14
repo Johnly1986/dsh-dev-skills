@@ -1,52 +1,7 @@
 ---
 name: in-your-own-words
-description: "用自己的话复述用户的目标和要解决的问题，等用户确认后再动手。当用户输入 /in-your-own-words，或交代任务后想确认 AI 是否理解准确时使用。"
+description: "Restate in your own words what you think the user's goals are and what problem they're trying to solve. Use for /in-your-own-words."
 disable-model-invocation: true
 ---
 
-# In Your Own Words
-
-用自己的话复述：你认为用户的目标是什么，他正在解决什么问题。
-
-复述的是**目标和问题**，不是实现方案，也不要把用户的原话换个说法再说一遍。
-
-## 输出格式
-
-一屏之内，用这四节：
-
-```markdown
-## 我理解的目标
-一句话。
-
-## 你要解决的问题
-一两句话：现在什么不对，或者缺了什么。
-
-## 我会做的事
-1. ...
-2. ...
-3. ...
-
-## 我需要你确认
-- 有歧义的地方：列出可能的解释，给出我倾向的那个和理由。
-- 没有歧义就写"无"。
-```
-
-## 规则
-
-- 用户没说的不要补。他说"加一个导出按钮"，不要复述成"加一个带进度条和错误提示的导出功能"。
-- 有歧义就列出可能的解释，并说明你默认选哪个、为什么。
-- 不确定的地方直接说不确定，不要用"可能需要进一步评估"这类模糊措辞盖过去。
-- 复述里出现"大概""应该""可能"时，检查是不是在掩盖一个没问的决策。
-- 复述完**停下来等用户确认**，不要接着开工。
-
-## 什么时候用
-
-- 任务描述很短或很含糊。
-- 任务跨多个文件、模块或系统。
-- 你发现自己正在猜用户想要什么。
-- 上一轮做错了，需要先对齐再重来。
-
-## 不要这样用
-
-- 任务只有一句话且毫无歧义：直接做，不要为了复述而复述。
-- 用户明确说"别问了，直接做"。
+Restate in your own words what you think the user's goals are and what problem they're trying to solve.

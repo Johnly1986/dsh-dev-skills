@@ -1,88 +1,105 @@
 ---
 name: to-tickets
-description: "把规格或计划拆成工作量合适、依赖关系明确的开发任务，每张是能独立交付的垂直切片，写入 docs/tickets/。当用户输入 /to-tickets，或规格已定、需要开始排活时使用。"
+description: Break a plan, spec, or the current conversation into a set of tracer-bullet tickets, each declaring its blocking edges, published to the configured tracker (edges as text in one file per ticket locally, or native blocking links on a real tracker).
 disable-model-invocation: true
 ---
 
 # To Tickets
 
-把规格拆成 **tracer-bullet** 工单：每张票是一个窄而完整的垂直切片，并声明它被哪些票阻塞。
+Break a plan, spec, or conversation into a set of **tickets**: tracer-bullet vertical slices, each declaring the tickets that **block** it.
 
-## 1. 读输入
+The issue tracker and triage label vocabulary should have been provided to you. If not, tell the user to run `/setup-matt-pocock-skills`.
 
-- 规格路径，或当前对话。用户给了工单引用，就读它的全文。
-- 读相关代码、`GLOSSARY.md`、相关 ADR。
-- 找 **prefactor** 机会：先让改动变容易，再改行为。
+## Process
 
-## 2. 切片规则
+### 1. Gather context
 
-- **垂直**：schema、API、UI、测试一起穿过，不是某一层的水平切片。
-- **可独立演示或验证**：这张票做完，就能看到一个行为。
-- **一个全新上下文能做完**：不要大到需要跨会话记忆。
-- prefactor 先做，单独成票。
+Work from whatever is already in the conversation context. If the user passes a reference (a spec path, an issue number or URL) as an argument, fetch it and read its full body and comments.
 
-**宽重构是例外。** 一次机械改动（改列名、改共享符号类型）会同时打破大量调用点，没有任何垂直切片能单独保持绿色。这时用 **expand–contract**：
+### 2. Explore the codebase (optional)
 
-1. **expand**：新形式与旧形式并存，什么都不坏。
-2. **migrate**：按爆炸半径分批迁移调用点（按包、按目录），每批一张票，都被 expand 阻塞，旧形式还在，所以 CI 批批绿。
-3. **contract**：没有调用方后删除旧形式，这张票被所有 migrate 批次阻塞。
+If you have not already explored the codebase, do so to understand the current state of the code. Ticket titles and descriptions should use the project's domain glossary vocabulary, and respect ADRs in the area you're touching.
 
-连批次都无法单独保持绿色时，保留这个顺序，但让它们共享一个集成分支，并在最后加一张 integrate-and-verify 票；绿色只在最后那张票上承诺。
+Look for opportunities to prefactor the code to make the implementation easier. "Make the change easy, then make the easy change."
 
-## 3. 阻塞边
+### 3. Draft vertical slices
 
-- 每张票写 **Blocked by**：哪些票必须先完成。
-- 没有阻塞 = 可以立即开始（frontier）。
-- 依赖必须是真 gate，不是"相关""最好先做"。
-- 依赖图不能有环。
+Break the work into **tracer bullet** tickets.
 
-## 4. 给用户确认
+<vertical-slice-rules>
 
-先给编号列表，每张写三行：
+- Each slice cuts a narrow but COMPLETE path through every layer (schema, API, UI, tests): vertical, NOT a horizontal slice of one layer
+- A completed slice is demoable or verifiable on its own
+- Each slice is sized to fit in a single fresh context window
+- Any prefactoring should be done first
 
-- **标题**
-- **Blocked by**
-- **交付什么端到端行为**
+</vertical-slice-rules>
 
-然后问三个问题：
+Give each ticket its **blocking edges**: the other tickets that must complete before it can start. A ticket with no blockers can start immediately.
 
-1. 粒度合适吗？太粗还是太细？
-2. 阻塞边对吗？有没有把"相关"当成了"阻塞"？
-3. 要不要合并或拆分？
+**Wide refactors are the exception to vertical slicing.** A **wide refactor** is one mechanical change (rename a column, retype a shared symbol) whose **blast radius** fans across the whole codebase, so a single edit breaks thousands of call sites at once and no vertical slice can land green. Don't force it into a tracer bullet; sequence it as **expand–contract**. First expand: add the new form beside the old so nothing breaks. Then migrate the call sites over in batches sized by blast radius (per package, per directory), each batch its own ticket blocked by the expand, keeping CI green batch to batch because the old form still exists. Finally contract: delete the old form once no caller remains, in a ticket blocked by every migrate batch. When even the batches can't stay green alone, keep the sequence but let them share an integration branch that all block a final integrate-and-verify ticket; green is promised only there.
 
-用户批准后才写文件。
+### 4. Quiz the user
 
-## 5. 写入
+Present the proposed breakdown as a numbered list. For each ticket, show:
 
-路径：`docs/tickets/<feature-slug>/NN-<slug>.md`，按依赖顺序从 `01` 编号，blockers 在前。
+- **Title**: short descriptive name
+- **Blocked by**: which other tickets (if any) must complete first
+- **What it delivers**: the end-to-end behaviour this ticket makes work
 
-```markdown
-# NN: <标题>
+Ask the user:
 
-**What to build:** 用户视角的端到端行为，不是逐层实现清单。
+- Does the granularity feel right? (too coarse / too fine)
+- Are the blocking edges correct: does each ticket only depend on tickets that genuinely gate it?
+- Should any tickets be merged or split further?
 
-**Blocked by:** 票号 / 标题，或 None (can start immediately)
+Iterate until the user approves the breakdown.
 
-**Status:** ready
+### 5. Publish the tickets to the configured tracker
 
-- [ ] 验收标准 1
-- [ ] 验收标准 2
-```
+Publish the approved tickets. **How** depends on the tracker `/setup-matt-pocock-skills` configured; the tickets are the same either way, only the shape of the blocking edges changes:
 
-- 不写具体文件路径和代码片段；原型产出的状态机、类型形状除外，并注明来自原型。
-- 不修改规格，不改写上游工单。
+- **Local files** → write one file per ticket under `.scratch/<feature-slug>/issues/<NN>-<slug>.md`, numbered from `01` in dependency order (blockers first). Each file's "Blocked by" lists the numbers/titles it depends on. Use the per-ticket file template below: one ticket per file, never a single combined file.
+- **A real issue tracker (GitHub, Linear, …)** → publish one issue per ticket in dependency order (blockers first) so each ticket's blocking edges can reference real identifiers. Use the platform's native blocking relationship where it has one; otherwise set each ticket's "Blocked by" to the blocking issues. If the source was an existing issue, make each ticket its sub-issue (tracker doc's operation). Apply the `ready-for-agent` triage label unless instructed otherwise; the tickets are agent-grabbable by construction.
 
-## 6. 完成标准
+Work the **frontier**: any ticket whose blockers are all done. For a purely linear chain that means top to bottom.
 
-- 每张票的文件都已写入。
-- 每张票都有 Blocked by、交付行为、可勾选的验收标准。
-- 依赖图无环，且至少有一张无阻塞票。
-- 用户已批准。
-- 告诉用户从哪张开始，以及当前完整的 frontier。
+Do NOT close or modify any parent issue.
 
-## 反模式
+<local-ticket-template>
 
-- 水平切片："先写所有测试""先改 schema"。
-- 一张票大到跨会话。
-- 阻塞边写成"相关"。
-- 票里写实现步骤，而不是可观察的行为。
+# <NN>: <Ticket title>
+
+**What to build:** the end-to-end behaviour this ticket makes work, from the user's perspective, not a layer-by-layer implementation list.
+
+**Blocked by:** the numbers/titles of the tickets that gate this one, or "None (can start immediately)".
+
+**Status:** ready-for-agent
+
+- [ ] Acceptance criterion 1
+- [ ] Acceptance criterion 2
+
+</local-ticket-template>
+
+<issue-template>
+
+## Parent (optional)
+
+The parent issue's title followed by its reference on the tracker.
+
+## What to build
+
+The end-to-end behaviour this ticket makes work, from the user's perspective, not layer-by-layer implementation.
+
+## Acceptance criteria
+
+- [ ] Criterion 1
+- [ ] Criterion 2
+
+## Blocked by
+
+- A reference to each blocking ticket, or "None (can start immediately)". Omit this section when blockers were set as native edges.
+
+</issue-template>
+
+In either form, avoid specific file paths or code snippets: they go stale fast. Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it and note briefly that it came from a prototype. Trim to the decision-rich parts, not a working demo, just the important bits.

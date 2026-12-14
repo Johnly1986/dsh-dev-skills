@@ -1,87 +1,75 @@
 ---
 name: to-spec
-description: "把已经讨论清楚的内容整理成正式规格文档，写入 docs/specs/，不重新访谈；写之前先确认测试接缝。当用户输入 /to-spec，或访谈结束、需要把共识固化成规格时使用。"
+description: "Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed."
 disable-model-invocation: true
 ---
 
-# To Spec
+This skill takes the current conversation context and codebase understanding and produces a spec. Do NOT interview the user; just synthesize what you already know.
 
-把当前对话里**已经确认**的内容综合成规格文档。不要重新访谈。
+The issue tracker and triage label vocabulary should have been provided to you. If not, tell the user to run `/setup-matt-pocock-skills`.
 
-缺关键决策时，回到 `/grill-me`，不要自己猜一个写进规格。
+## Process
 
-## 1. 读上下文
+1. Explore the repo to understand the current state of the codebase, if you haven't already. Use the project's domain glossary vocabulary throughout the spec, and respect any ADRs in the area you're touching.
 
-- 读相关代码、`GLOSSARY.md`、`docs/adr/`（存在才读）。
-- 读本次对话的共识摘要。
-- 定一个 kebab-case 的 feature slug，例如 `discount-codes`。
+2. Sketch out the seams at which you're going to test the feature. Existing seams should be preferred to new ones. Use the highest seam possible. If new seams are needed, propose them at the highest point you can. The fewer seams across the codebase, the better - the ideal number is one.
 
-## 2. 先确认测试接缝
+Check with the user that these seams match their expectations.
 
-写规格之前，列出你准备在哪个公共边界验证行为。
+3. Write the spec using the template below, then publish it to the project issue tracker. Apply the `ready-for-agent` triage label - no need for additional triage.
 
-- **接缝**：观察行为、不伸手进内部的边界。
-- 优先复用已有接缝；取尽可能高的接缝；接缝越少越好。
-- 每个候选接缝写一句：**能抓住什么、漏掉什么**。
-- 把候选接缝给用户确认，只问这一个问题。
-
-接缝没确认，不写规格。
-
-## 3. 写规格
-
-路径：`docs/specs/<feature-slug>.md`。
-
-```markdown
-# <功能名>
+<spec-template>
 
 ## Problem Statement
-用户视角的问题，不写实现。
+
+The problem that the user is facing, from the user's perspective.
 
 ## Solution
-用户视角的解法。
+
+The solution to the problem, from the user's perspective.
 
 ## User Stories
-1. 作为一个 <角色>，我想要 <能力>，以便 <收益>。
-2. …
 
-（尽量穷尽：正常流、边界、失败、权限、空状态、并发）
+A LONG, numbered list of user stories. Each user story should be in the format of:
+
+1. As an <actor>, I want a <feature>, so that <benefit>
+
+<user-story-example>
+1. As a mobile bank customer, I want to see balance on my accounts, so that I can make better informed decisions about my spending
+</user-story-example>
+
+This list of user stories should be extremely extensive and cover all aspects of the feature.
 
 ## Implementation Decisions
-- 要建 / 要改的模块与接口
-- 数据、契约、schema 的变化
-- 关键技术决策与取舍理由
+
+A list of implementation decisions that were made. This can include:
+
+- The modules that will be built/modified
+- The interfaces of those modules that will be modified
+- Technical clarifications from the developer
+- Architectural decisions
+- Schema changes
+- API contracts
+- Specific interactions
+
+Do NOT include specific file paths or code snippets. They may end up being outdated very quickly.
+
+Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it within the relevant decision and note briefly that it came from a prototype. Trim to the decision-rich parts, not a working demo, just the important bits.
 
 ## Testing Decisions
-- 什么算好测试：只验证外部行为，不验证实现细节
-- 在哪些接缝上测
-- 仓库里的同类测试先例
+
+A list of testing decisions that were made. Include:
+
+- A description of what makes a good test (only test external behavior, not implementation details)
+- Which modules will be tested
+- Prior art for the tests (i.e. similar types of tests in the codebase)
 
 ## Out of Scope
-明确不做的事。
 
-## Open Questions
-必须为空。有阻塞问题就回 /grill-me。
-```
+A description of the things that are out of scope for this spec.
 
-## 4. 硬性约束
+## Further Notes
 
-- **不写具体文件路径和代码片段**，它们很快会过期。例外：原型产出的状态机、reducer、schema、类型形状确实比散文更精确时，内联进来，并注明来自原型；只留决策密集的部分，不要贴能跑的 demo。
-- 用项目 `GLOSSARY.md` 里的词汇，不要自己发明同义词。
-- 尊重相关 ADR；与 ADR 冲突时在规格里写明并给出理由。
-- 用户故事要长而具体，不要写三条就交差。
+Any further notes about the feature.
 
-## 5. 完成标准
-
-- 文件已写入，并告诉用户路径。
-- 共识摘要里的每个决策都能在规格里找到落点。
-- 接缝已确认，并写进了 Testing Decisions。
-- `Open Questions` 为空。
-- 没有改任何业务代码。
-- 提示下一步：`/to-tickets`。
-
-## 反模式
-
-- 把访谈重做一遍。
-- 规格里写满文件路径和代码片段。
-- 用户故事只写三条，漏掉失败和边界。
-- 留着未决问题，却宣布规格完成。
+</spec-template>
