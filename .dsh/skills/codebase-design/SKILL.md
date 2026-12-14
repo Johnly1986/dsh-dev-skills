@@ -11,19 +11,19 @@ description: 用于设计 deep module 的共享词汇。在用户想要设计或
 
 严格使用这些术语：不要替换成 “component”、“service”、“API” 或 “boundary”。语言一致就是全部要点。
 
-**Module**：任何有 interface 和 implementation 的东西。刻意与尺度无关：一个函数、类、包，或跨 tier 的切片。*避免*：unit、component、service。
+**Module**：任何有 interface 和 implementation 的东西。刻意与尺度无关：一个函数、类、包，或跨层的切片。*避免*：unit、component、service。
 
 **Interface**：调用者要正确使用这个 module 必须知道的一切：类型 signature，也包括不变量、顺序约束、错误模式、必需的配置，以及性能特征。*避免*：API、signature（太窄，它们只指类型级别上的表面）。
 
 **Implementation**：module 里面的东西，它的代码主体。区别于 **Adapter**：一个东西可以是小 adapter 配大 implementation（一个 Postgres 仓库），也可以是大 adapter 配小 implementation（一个内存 fake）。当话题是 seam 时用 “adapter”；否则用 “implementation”。
 
-**Depth**：interface 处的 leverage。调用者（或测试）每学一个 unit 的 interface 所能行使的行为量。当大量行为藏在一个小 interface 背后时，module 是 **deep** 的；当 interface 几乎和 implementation 一样复杂时，module 是 **shallow** 的。
+**Depth**：interface 处的 leverage。调用者（或测试）每掌握一单位 interface 所能行使的行为量。当大量行为藏在一个小 interface 背后时，module 是 **deep** 的；当 interface 几乎和 implementation 一样复杂时，module 是 **shallow** 的。
 
 **Seam** *(Michael Feathers)*：一个你可以改变行为而不必在那个地方改代码的地方；module 的 interface 所在的*位置*。seam 放在哪里是它自己的设计决策，与它背后放什么不同。*避免*：boundary（与 DDD 的限界上下文语义重载）。
 
 **Adapter**：在某个 seam 处满足某个 interface 的具体东西。描述的是*角色*（它填的是哪个槽），不是实质（它里面是什么）。
 
-**Leverage**：调用者从 depth 中得到的东西。每学一个 unit 的 interface 换来更多能力。一份 implementation 在 N 个调用点和 M 个测试里回本。
+**Leverage**：调用者从 depth 中得到的东西。每掌握一单位 interface 换来更多能力。一份 implementation 在 N 个调用点和 M 个测试里回本。
 
 **Locality**：维护者从 depth 中得到的东西。改动、bug、知识和验证集中在一个地方，而不是散布到各个调用者。修一次，处处修好。
 
@@ -110,5 +110,5 @@ description: 用于设计 deep module 的共享词汇。在用户想要设计或
 
 ## 继续深入
 
-- **在给定依赖的情况下深化一个簇**，见 [DEEPENING.md](DEEPENING.md)：依赖分类、seam 纪律，以及替换而非 layer 的测试。
+- **在给定依赖的情况下深化一个簇**，见 [DEEPENING.md](DEEPENING.md)：依赖分类、seam 纪律，以及替换而非叠层的测试。
 - **探索替代 interface**，见 [DESIGN-IT-TWICE.md](DESIGN-IT-TWICE.md)：派生并行子 agent，用几种截然不同的方式设计 interface，然后在 depth、locality 和 seam 位置上做比较。

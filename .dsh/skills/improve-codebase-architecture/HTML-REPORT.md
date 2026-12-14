@@ -43,7 +43,7 @@
 
 每个候选项是一个 `<article>`：
 
-- **标题**：简短，点明深化内容（例如“折叠 Order 接入流水线”）。
+- **标题**：简短，点明深化内容（例如“Collapse the Order intake pipeline”）。
 - **徽章行**：推荐强度（`Strong` = 翡翠绿，`Worth exploring` = 琥珀色，`Speculative` = 石板灰），外加一个依赖类别的标签（`in-process`、`local-substitutable`、`ports & adapters`、`mock`）。
 - **文件**：等宽列表，`font-mono text-sm`。
 - **前后对比图**：核心。两列，并排。见下面的模式。
@@ -79,9 +79,9 @@
 
 module 用带边框和标签的 `<div>`。箭头用绝对定位在相对容器之上的内联 SVG `<line>` 或 `<path>` 元素。当你想让“之后”那张图看起来像一个粗边框的 deep module、内部灰掉时，就用这个，因为 Mermaid 渲染不出那种分量。
 
-### 剖面图（适合表现层层叠加的 shallow module）
+### 剖面图（适合表现分层的 shallow）
 
-把水平条带（`h-12 border-l-4`）叠起来，展示一次调用穿过的各层。之前：6 个薄层，每层什么都不做。之后：1 条粗带，标上合并后的职责。
+把水平条带（`h-12 border-l-4`）叠起来，展示一次调用穿过的各个 layer。之前：6 个薄的 layer，每个什么都不做。之后：1 条粗带，标上合并后的职责。
 
 ### 体量图（适合“interface 和 implementation 一样宽”）
 

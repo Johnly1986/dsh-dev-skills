@@ -18,7 +18,7 @@
 
 你自己跨网络 boundary 的 service（微服务、内部 API）。在 seam 处定义一个 **port**（interface）。deep module 持有逻辑；传输作为 **adapter** 注入。测试用一个内存 adapter。生产用一个 HTTP/gRPC/queue adapter。
 
-建议的形状：*“在 seam 处定义一个 port，为生产实现一个 HTTP adapter，为测试实现一个内存 adapter，这样即使它部署在网络两侧，逻辑也仍然待在一个 deep module 里。”*
+建议的形状：*“在 seam 处定义一个 port，为生产实现一个 HTTP adapter，为测试实现一个内存 adapter，这样即使它是跨网络部署的，逻辑也仍然待在一个 deep module 里。”*
 
 ### 4. 真正的外部依赖（Mock）
 
@@ -26,12 +26,12 @@
 
 ## seam 纪律
 
-- **一个 adapter 意味着假想的 seam。两个 adapter 意味着真实的 seam。** 除非至少有两个 adapter 站得住脚（通常是生产 + 测试），否则不要引入 port。只有一个 adapter 的 seam 只是间接而已。
+- **一个 adapter 意味着假想的 seam。两个 adapter 意味着真实的 seam。** 除非至少有两个 adapter 站得住脚（通常是生产 + 测试），否则不要引入 port。只有一个 adapter 的 seam 只是多了一层间接。
 - **内部 seam 与外部 seam。** 一个 deep module 可以有内部 seam（对它的 implementation 私有，被它自己的测试使用），也可以有位于它的 interface 处的外部 seam。不要仅仅因为测试用到了内部 seam，就通过 interface 把它们暴露出去。
 
-## 测试策略：替换，不要 layer
+## 测试策略：替换，不要叠层
 
-- 一旦深化后的 module 的 interface 处有了测试，shallow module 上的旧 unit 测试就成了废品；删掉它们。
+- 一旦深化后的 module 的 interface 处有了测试，基于 shallow module 的旧单元测试就成了废品；删掉它们。
 - 在深化后的 module 的 interface 处写新测试。**interface 就是测试面**。
 - 测试通过 interface 断言可观察的结果，而不是内部状态。
 - 测试应该在内部重构后依然成立，因为它们描述的是行为，不是 implementation。如果 implementation 一变测试就得跟着变，那它就是在越过 interface 做测试。

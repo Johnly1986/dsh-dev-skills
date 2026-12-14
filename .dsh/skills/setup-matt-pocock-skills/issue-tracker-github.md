@@ -43,7 +43,7 @@ GitHub 在 issue 和 PR 之间共用一个编号空间，所以一个光秃秃�
 由 `/wayfinder` 使用。**地图**是一个单独的 issue，**子** issue 作为工单。
 
 - **地图**：一个打了 `wayfinder:map` 标签的单独 issue，承载 Notes / Decisions-so-far / Fog 正文。`gh issue create --label wayfinder:map`。
-- **子工单**：作为 GitHub 子 issue 链接到地图的 issue（见**把 issue 设为某个父 issue 的子 issue**）。子 issue 未启用时，把子工单加到地图正文的任务列表里，并把 `Part of #<map>` 放在子工单正文顶部。标签：`wayfinder:<type>`（`research`/`prototype`/`grilling`/`task`）。一旦被认领，该工单就指派给驱动它的开发者。
+- **子工单**：作为 GitHub 子 issue 链接到地图的 issue（见**把 issue 设为某个父 issue 的子 issue**）。在平台未启用子 issue 时，把子工单加到地图正文的任务列表里，并把 `Part of #<map>` 放在子工单正文顶部。标签：`wayfinder:<type>`（`research`/`prototype`/`grilling`/`task`）。一旦被认领，该工单就指派给驱动它的开发者。
 - **阻塞**：见约定下的**阻塞**。
 - **前沿查询**：按地图顺序列出地图下未关闭、无指派、无未关闭阻塞者的子 issue；第一个胜出。`gh api --paginate repos/{owner}/{repo}/issues/<map>/sub_issues --jq '.[] | select(.state == "open" and (.assignees | length) == 0 and .issue_dependencies_summary.blocked_by == 0) | "#\(.number) \(.title)"'`。没有子 issue 时，改为从地图的任务列表里读子工单，并去掉任何有指派或 `Blocked by` 行里有未关闭 issue 的。
 - **认领**：`gh issue edit <n> --add-assignee @me`，本会话的第一次写入。
