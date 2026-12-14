@@ -6,6 +6,8 @@
 
 翻译遵守三条约束：不改变原文表述内容、不增加原文没有的内容、Markdown 结构与代码块逐字保留。术语统一按 [docs/术语表.md](docs/术语表.md)。
 
+共 **15 个**技能：14 个按规划移植，另加 `grilling`——它是 `grill-me` 依赖的原语，没有它 `/grill-me` 只是一个空壳。
+
 ## 两条主线
 
 ```text
@@ -41,6 +43,7 @@
 | --- | --- | --- |
 | `in-your-own-words` | 用户 `/in-your-own-words` | 用自己的话复述目标和问题 |
 | `grill-me` | 用户 `/grill-me` | 持续追问，把模糊的想法问清楚 |
+| `grilling` | 模型 / 用户 `/grilling` | 访谈原语：设计树、前沿、轮次、事实与决策分工 |
 | `reframe` | 用户 `/reframe` | 教专业术语，用更准的语言重写需求描述 |
 | `sharpen` | 用户 `/sharpen` | 把提示词打磨得更深、方法明确、结果可验证 |
 | `to-spec` | 用户 `/to-spec` | 把已讨论清楚的内容整理成正式规格 |
@@ -61,21 +64,22 @@
 
 13 个是「仅用户触发」，只有输入 `/名字` 才会运行；`tdd` 是模型可触发的。
 
-## 原样复制带来的已知断链
+`grilling` 和 `tdd` 是模型可触发的，因为它们是被其他技能调用的原语。`grill-me` 是 `grilling` 的 7 行包装：它自己不含任何访谈逻辑，只负责把 `grilling` 调起来。
 
-因为没有改写原文，下面这些引用指向**本仓库不存在的技能或配置**。使用前请知悉：
+## 仍然存在的断链
+
+`grilling` 补上之后，`grill-me` 可以正常工作。下面这些引用仍指向**本仓库不存在的技能或配置**：
 
 | 技能 | 断链 | 后果 |
 | --- | --- | --- |
-| `grill-me` | 正文只有一句：调用 `grilling` | `/grill-me` 会去找一个不存在的技能，等于空转 |
 | `to-spec` | 依赖 issue tracker 和 `/setup-matt-pocock-skills` | 没有配置 tracker 时会让用户去跑一个不存在的命令 |
 | `to-tickets` | 同上 | 同上 |
-| `tdd` | 引用 `codebase-design` | 讨论接口形状时这一步会落空 |
+| `tdd` | 引用 `codebase-design` | 只在讨论接口形状时落空，红-绿主线不受影响 |
 | `retro` | 引用 `writing-for-agents` | 第一步就找不到 |
-| `improve-codebase-architecture` | 引用 `codebase-design`、`grilling`、`domain-modeling` | 词汇表和讨论环节都会落空 |
-| `no-prose` | 引用 `principle-encode-lessons-in-structure` 和 `poteto-mode` 的 eval playbook | 第 2、3 步会落空 |
+| `improve-codebase-architecture` | 引用 `codebase-design`、`domain-modeling` | 词汇表和领域建模环节会落空；`grilling` 已可用 |
+| `no-prose` | 引用 `principle-encode-lessons-in-structure` 和 `poteto-mode` | 第 2、3 步会落空 |
 
-补齐方式二选一：把缺失的上游技能也原样放进来，或者在调用时接受这些步骤失败。
+实测时，`to-spec` 和 `to-tickets` 的子代理都按技能要求把断链报告给了用户，没有自行发明替代流程。
 
 ## 安装
 
@@ -112,6 +116,7 @@ dsh-dev-skills/
 ├── .dsh/skills/
 │   ├── in-your-own-words/SKILL.md
 │   ├── grill-me/            SKILL.md + agents/openai.yaml
+│   ├── grilling/            SKILL.md + agents/openai.yaml
 │   ├── reframe/SKILL.md
 │   ├── sharpen/SKILL.md
 │   ├── to-spec/             SKILL.md + agents/openai.yaml
@@ -136,7 +141,7 @@ dsh-dev-skills/
 
 | 技能 | 上游 |
 | --- | --- |
-| `grill-me`、`to-spec`、`to-tickets`、`tdd`、`handoff`、`retro`、`improve-codebase-architecture` | [mattpocock/skills](https://github.com/mattpocock/skills)，MIT，commit `dc4eb4d` |
+| `grill-me`、`grilling`、`to-spec`、`to-tickets`、`tdd`、`handoff`、`retro`、`improve-codebase-architecture` | [mattpocock/skills](https://github.com/mattpocock/skills)，MIT，commit `dc4eb4d` |
 | `in-your-own-words`、`reframe`、`sharpen`、`create-verification-skill`、`bro`、`correct`、`no-prose` | [cursor/plugins](https://github.com/cursor/plugins) 的 `pstack/skills`，`main` 分支 |
 
 这批文件是上游的**中文译本**，属于衍生作品。
