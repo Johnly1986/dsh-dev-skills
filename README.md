@@ -2,7 +2,7 @@
 
 给 DeepSeek Harness 用的一套开发技能，覆盖「需求设计」和「计划实施」两段流程。
 
-**14 个技能译自两个上游仓库，正文和 `description` 已全部中文化。**
+**20 个技能译自两个上游仓库，正文和 `description` 已全部中文化。**
 
 翻译遵守三条约束：不改变原文表述内容、不增加原文没有的内容、Markdown 结构与代码块逐字保留。术语统一按 [docs/术语表.md](docs/术语表.md)。
 
@@ -64,7 +64,7 @@
 | `retro` | 用户 `/retro` | 复盘会话，改善后续工作的环境和方法 |
 | `no-prose` | 用户 `/no-prose` | 审查给 AI 的文档，把能强制的规则变成程序约束 |
 | `writing-for-agents` | 模型 / 用户 `/writing-for-agents` | 写 agent 消费的文档的方法论：上下文指针、两种负载、信息层级、完成标准、剪枝 |
-| `principle-encode-lessons-in-structure` | 模型 / 用户 | 把教训编码进结构，而不是写进说明文字 |
+| `principle-encode-lessons-in-structure` | 用户 | 把教训编码进结构，而不是写进说明文字 |
 | `improve-codebase-architecture` | 用户 `/improve-codebase-architecture` | 找值得改进的代码结构并讨论重构方向 |
 
 15 个是「仅用户触发」，只有输入 `/名字` 才会运行；`grilling`、`tdd`、`codebase-design`、`domain-modeling`、`writing-for-agents` 是模型可触发的，因为它们是被其他技能调用的共享纪律。
@@ -136,7 +136,12 @@ dsh-dev-skills/
 │   └── improve-codebase-architecture/  SKILL.md + HTML-REPORT.md + agents/openai.yaml
 ├── scripts/
 │   ├── validate-skills.mjs
+│   ├── check-structure.mjs
 │   └── install-skills.mjs
+├── docs/
+│   ├── 术语表.md
+│   ├── 翻译质量审查报告.md
+│   └── 指令遵循测试报告.md
 └── README.md
 ```
 
@@ -155,12 +160,12 @@ dsh-dev-skills/
 
 ## 翻译留下的已知取舍
 
-- `seam`、`tracer bullet`、`tight`、`mock`、`lint`、`branch`、`snapshot` 等词保留英文，因为它们在中文技术语料里没有稳定对应概念，翻译会削弱作为锚点的作用。
+- `seam`、`tracer bullet`、`tight`、`mock`、`lint`、`snapshot` 等词保留英文，因为它们在中文技术语料里没有稳定对应概念，翻译会削弱作为锚点的作用；`branch` 译为「分支」，因为它在中文有标准译名。
 - 翻译时优先选用**中文技术语料里的现成概念**作为锚点。验收阶段因先验方向错误而改过的词：`判断题`→`判断性决策`（原词先验是考试是非题）、`冷读`→`零上下文地读`（原词先验是冷读术）、`句柄`→`定位符`（原词先验是 OS 句柄）、`去抖动`→`防抖`、`控制技能`→`操控技能`、`配方`→`操作步骤`、`幸存`→`留存`。
 - `create-verification-skill` 的四个 H2（`Sub-features`、`How to get to it (user POV)`、`Driving it with <harness>`、`Gotchas`）保留英文，因为 SKILL.md 把它们当字面字符串引用。
 - `improve-codebase-architecture` 报告里要求「严格使用」的架构词汇表保留英文，因为它的真源是英文的 `/codebase-design` 技能。
 - `to-spec` 的模板占位符 `<actor>`、`<feature>`、`<benefit>` 译成了 `<角色>`、`<功能>`、`<收益>`，其余 XML 标签名保留英文。
-- 工单和规格的字段名（`要做什么`、`被阻塞于`、`状态`、`问题陈述` 等）译成了中文，因此**产出的工件是中文的**，与英文版工具链不兼容。
+- 规格小节标题（`问题陈述`、`解决方案`、`用户故事` 等）译成了中文；工单字段名（`**What to build:**`、`**Blocked by:**`、`**Status:**`）保留英文，因为 `setup-matt-pocock-skills` 的模板文档按字面键引用它们。因此产物是中文正文加英文机器键的混合形态。
 
 ## 加技能
 
