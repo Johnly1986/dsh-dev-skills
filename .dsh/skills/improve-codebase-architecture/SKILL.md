@@ -10,7 +10,7 @@ disable-model-invocation: true
 
 本命令以项目的领域模型为*依据*，并建立在共享的设计词汇之上：
 
-- 用 "codebase-design" 调用 Skill 工具，获取架构词汇（**module**、**interface**、**depth**、**seam**、**adapter**、**leverage**、**locality**）及其原则（删除测试、"interface 即测试面"、"一个 adapter = 假想的 seam，两个 = 真实的"）。在每条建议中严格使用这些术语，不要漂移到 "component""service""API""boundary"。
+- 用 “codebase-design” 调用 Skill 工具，获取架构词汇（**module**、**interface**、**depth**、**seam**、**adapter**、**leverage**、**locality**）及其原则（删除测试、“interface 即测试面”、“一个 adapter = 假想的 seam，两个 = 真实的”）。在每条建议中严格使用这些术语，不要漂移到 “component”“service”“API”“boundary”。
 - `GLOSSARY.md` 中的领域语言为好的 seam 命名；`docs/adr/` 中的 ADR 记录了本命令不应重新争论的决策。
 
 ## 流程
@@ -32,7 +32,7 @@ disable-model-invocation: true
 - 哪里紧耦合的 module 跨过自己的 seam 泄漏？
 - 代码库的哪些部分没有测试，或者很难通过它们当前的 interface 来测试？
 
-对任何你怀疑偏 shallow 的 module 应用**删除测试**：删掉它会让复杂度集中，还是只是把复杂度挪个地方？答"是，会集中"才是你想要的信号。
+对任何你怀疑偏 shallow 的 module 应用**删除测试**：删掉它会让复杂度集中，还是只是把复杂度挪个地方？答“是，会集中”才是你想要的信号。
 
 ### 2. 以 HTML 报告呈现候选项
 
@@ -51,21 +51,21 @@ disable-model-invocation: true
 
 报告以**首选推荐**小节收尾：你会先处理哪个候选项，以及为什么。
 
-**领域词汇用 GLOSSARY.md 的，架构词汇用 `/codebase-design` 的。** 如果 `GLOSSARY.md` 定义了 "Order"，就说 "the Order intake module"，不要说 "the FooBarHandler"，也不要说 "the Order service"。
+**领域词汇用 GLOSSARY.md 的，架构词汇用 `/codebase-design` 的。** 如果 `GLOSSARY.md` 定义了 “Order”，就说 “the Order intake module”，不要说 “the FooBarHandler”，也不要说 “the Order service”。
 
-**ADR 冲突**：如果某个候选项与现有 ADR 矛盾，只有在摩擦真实到足以支持重审该 ADR 时才把它提出来。在卡片里清楚标注（例如一个警告提示框：*"与 ADR-0007 矛盾，但值得重审，因为……"*）。不要列出 ADR 禁止的每一个理论上的重构。
+**ADR 冲突**：如果某个候选项与现有 ADR 矛盾，只有在摩擦真实到足以支持重审该 ADR 时才把它提出来。在卡片里清楚标注（例如一个警告提示框：*“与 ADR-0007 矛盾，但值得重审，因为……”*）。不要列出 ADR 禁止的每一个理论上的重构。
 
 完整的 HTML 脚手架、图表模式和样式指南见 [HTML-REPORT.md](HTML-REPORT.md)。
 
-此阶段不要提出 interface。文件写好后，问用户："你想探讨其中哪一个？"
+此阶段不要提出 interface。文件写好后，问用户：“你想探讨其中哪一个？”
 
 ### 3. grilling 循环
 
-用户选定一个候选项后，调用 Skill 工具两次，分别用于 "grilling" 和 "domain-modeling"。和他们一起走决策树：约束、依赖、深化后 module 的形状、seam 背后是什么、哪些测试在深化后依然成立。
+用户选定一个候选项后，调用 Skill 工具两次，分别用于 “grilling” 和 “domain-modeling”。和他们一起走决策树：约束、依赖、深化后 module 的形状、seam 背后是什么、哪些测试在深化后依然成立。
 
 决策成形时，当场落实顺带的改动：
 
 - **用 `GLOSSARY.md` 里没有的概念给深化后的 module 命名？** 把这个术语加进 `GLOSSARY.md`。文件不存在就按需创建。
 - **在对话中把一个模糊术语打磨清楚了？** 当场更新 `GLOSSARY.md`。
-- **用户否掉了候选项，而且理由起决定作用？** 提议写一份 ADR，这样表述：*"要我把这个记成 ADR，免得以后的架构评审再提一遍吗？"* 只有当未来的探索者确实需要这个理由来避免重复提议同一件事时才提议；跳过那些一次性的理由（"现在不值得"）和不言自明的理由。
-- **想为深化后的 module 探索替代 interface？** 用 "codebase-design" 调用 Skill 工具，使用它的 design-it-twice 并行子 agent 模式。
+- **用户否掉了候选项，而且理由起决定作用？** 提议写一份 ADR，这样表述：*“要我把这个记成 ADR，免得以后的架构评审再提一遍吗？”* 只有当未来的探索者确实需要这个理由来避免重复提议同一件事时才提议；跳过那些一次性的理由（“现在不值得”）和不言自明的理由。
+- **想为深化后的 module 探索替代 interface？** 用 “codebase-design” 调用 Skill 工具，使用它的 design-it-twice 并行子 agent 模式。

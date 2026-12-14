@@ -1,6 +1,6 @@
 # 设计两遍
 
-当用户想为选定的深化候选项探索替代 interface 时，使用这个并行子 agent 模式。基于 "Design It Twice"（Ousterhout）：你的第一个想法不太可能是最好的。
+当用户想为选定的深化候选项探索替代 interface 时，使用这个并行子 agent 模式。基于 “Design It Twice”（Ousterhout）：你的第一个想法不太可能是最好的。
 
 使用 [SKILL.md](SKILL.md) 里的词汇：**module**、**interface**、**seam**、**adapter**、**leverage**。
 
@@ -22,10 +22,10 @@
 
 给每个子 agent 一份单独的技术简报作为提示（文件路径、耦合细节、来自 [DEEPENING.md](DEEPENING.md) 的依赖类别、seam 背后是什么）。这份简报独立于第 1 步里面向用户的问题空间说明。给每个 agent 一个不同的设计约束：
 
-- Agent 1："把 interface 压到最小：目标是最多 1–3 个入口。最大化每个入口的 leverage。"
-- Agent 2："最大化灵活性：支持许多用例和扩展。"
-- Agent 3："为最常见的调用者优化：让默认情况变得毫不费力。"
-- Agent 4（如果适用）："围绕 ports & adapters 来设计跨 seam 的依赖。"
+- Agent 1：“把 interface 压到最小：目标是最多 1–3 个入口。最大化每个入口的 leverage。”
+- Agent 2：“最大化灵活性：支持许多用例和扩展。”
+- Agent 3：“为最常见的调用者优化：让默认情况变得毫不费力。”
+- Agent 4（如果适用）：“围绕 ports & adapters 来设计跨 seam 的依赖。”
 
 把 [SKILL.md](SKILL.md) 的词汇和 GLOSSARY.md 的词汇都放进简报，这样每个子 agent 命名东西时都能与架构语言和项目的领域语言保持一致。
 

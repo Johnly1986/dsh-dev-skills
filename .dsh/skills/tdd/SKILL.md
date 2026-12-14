@@ -1,6 +1,6 @@
 ---
 name: tdd
-description: 测试驱动开发。在用户想以测试优先的方式构建功能或修复缺陷、提到 "red-green-refactor"、或想要集成测试时使用。
+description: 测试驱动开发。在用户想以测试优先的方式构建功能或修复缺陷、提到 “red-green-refactor”、或想要集成测试时使用。
 ---
 
 # 测试驱动开发
@@ -11,7 +11,7 @@ TDD 是红 → 绿循环。本技能是让这个循环产出值得保留的测�
 
 ## 什么是好测试
 
-测试通过公共接口验证行为，而不是实现细节。代码可以完全改变；测试不应该变。好测试读起来像一份规格："user can checkout with valid cart" 精确地告诉你存在什么能力，并且它在重构后依然有效，因为它不关心内部结构。
+测试通过公共接口验证行为，而不是实现细节。代码可以完全改变；测试不应该变。好测试读起来像一份规格：“user can checkout with valid cart” 精确地告诉你存在什么能力，并且它在重构后依然有效，因为它不关心内部结构。
 
 示例见 [tests.md](tests.md)，mock 准则见 [mocking.md](mocking.md)。
 
@@ -21,9 +21,9 @@ TDD 是红 → 绿循环。本技能是让这个循环产出值得保留的测�
 
 **只在预先约定的 seam 上测试。** 写任何测试之前，先写下被测的 seam 并与用户确认。未确认的 seam 上不写任何测试。你无法测试所有东西，所以提前约定 seam，正是让测试精力落在关键路径和复杂逻辑上、而不是落在每个边界情况上的办法。
 
-问："公共接口是什么，我们该测哪些 seam？" 给每个提议的 seam 写一行说明：它能抓住什么，会漏掉什么。
+问：“公共接口是什么，我们该测哪些 seam？” 给每个提议的 seam 写一行说明：它能抓住什么，会漏掉什么。
 
-当那个接口的形状本身有疑问时（module 有多深、seam 该在哪、interface 应该暴露什么），用 "codebase-design" 调用 Skill 工具来获取词汇。它是 module、interface、depth、seam、adapter、leverage 和 locality 这些术语的共享真源，它是一份供查阅的参考，不是一场要运行的会话。
+当那个接口的形状本身有疑问时（module 有多深、seam 该在哪、interface 应该暴露什么），用 “codebase-design” 调用 Skill 工具来获取词汇。它是 module、interface、depth、seam、adapter、leverage 和 locality 这些术语的共享真源，它是一份供查阅的参考，不是一场要运行的会话。
 
 ## 反模式
 

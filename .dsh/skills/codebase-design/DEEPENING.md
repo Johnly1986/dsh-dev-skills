@@ -18,7 +18,7 @@
 
 你自己跨网络 boundary 的 service（微服务、内部 API）。在 seam 处定义一个 **port**（interface）。deep module 持有逻辑；传输作为 **adapter** 注入。测试用一个内存 adapter。生产用一个 HTTP/gRPC/queue adapter。
 
-建议的形状：*"在 seam 处定义一个 port，为生产实现一个 HTTP adapter，为测试实现一个内存 adapter，这样即使它部署在网络两侧，逻辑也仍然待在一个 deep module 里。"*
+建议的形状：*“在 seam 处定义一个 port，为生产实现一个 HTTP adapter，为测试实现一个内存 adapter，这样即使它部署在网络两侧，逻辑也仍然待在一个 deep module 里。”*
 
 ### 4. 真正的外部依赖（Mock）
 

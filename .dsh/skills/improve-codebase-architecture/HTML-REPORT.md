@@ -43,13 +43,13 @@
 
 每个候选项是一个 `<article>`：
 
-- **标题**：简短，点明深化内容（例如"折叠 Order 接入流水线"）。
+- **标题**：简短，点明深化内容（例如“折叠 Order 接入流水线”）。
 - **徽章行**：推荐强度（`Strong` = 翡翠绿，`Worth exploring` = 琥珀色，`Speculative` = 石板灰），外加一个依赖类别的标签（`in-process`、`local-substitutable`、`ports & adapters`、`mock`）。
 - **文件**：等宽列表，`font-mono text-sm`。
 - **前后对比图**：核心。两列，并排。见下面的模式。
 - **问题**：一句话。痛在哪里。
 - **方案**：一句话。改变什么。
-- **要点收益**：要点列表，每条 ≤6 个词。例如 "Tests hit one interface", "Pricing logic stops leaking", "Delete 4 shallow wrappers"。
+- **要点收益**：要点列表，每条 ≤6 个词。例如 “Tests hit one interface”, “Pricing logic stops leaking”, “Delete 4 shallow wrappers”。
 - **ADR 提示框**（如适用）：琥珀色底框里的一行。
 
 不要解释性段落。如果一张图需要一段话才能看懂，就重画这张图。
@@ -60,7 +60,7 @@
 
 ### Mermaid 图（处理依赖 / 调用流程的主力）
 
-当重点是 "X 调用 Y、Y 调用 Z，看看这团乱麻" 时，用 Mermaid 的 `flowchart` 或 `graph`。把它包在一张 Tailwind 样式的卡片里，免得显得像空降的。用 classDef 设置样式，把泄漏边染成红色，把 deep module 染成深色。时序图适合表达"之前：6 次往返；之后：1 次"。
+当重点是 “X 调用 Y、Y 调用 Z，看看这团乱麻” 时，用 Mermaid 的 `flowchart` 或 `graph`。把它包在一张 Tailwind 样式的卡片里，免得显得像空降的。用 classDef 设置样式，把泄漏边染成红色，把 deep module 染成深色。时序图适合表达“之前：6 次往返；之后：1 次”。
 
 ```html
 <div class="rounded-lg border border-slate-200 bg-white p-4">
@@ -77,13 +77,13 @@
 
 ### 手搭的方框和箭头（当 Mermaid 的布局跟你较劲时）
 
-module 用带边框和标签的 `<div>`。箭头用绝对定位在相对容器之上的内联 SVG `<line>` 或 `<path>` 元素。当你想让"之后"那张图看起来像一个粗边框的 deep module、内部灰掉时，就用这个，因为 Mermaid 渲染不出那种分量。
+module 用带边框和标签的 `<div>`。箭头用绝对定位在相对容器之上的内联 SVG `<line>` 或 `<path>` 元素。当你想让“之后”那张图看起来像一个粗边框的 deep module、内部灰掉时，就用这个，因为 Mermaid 渲染不出那种分量。
 
 ### 剖面图（适合表现层层叠加的 shallow module）
 
 把水平条带（`h-12 border-l-4`）叠起来，展示一次调用穿过的各层。之前：6 个薄层，每层什么都不做。之后：1 条粗带，标上合并后的职责。
 
-### 体量图（适合"interface 和 implementation 一样宽"）
+### 体量图（适合“interface 和 implementation 一样宽”）
 
 每个 module 两个矩形：一个表示 interface 面积，一个表示 implementation。之前：interface 矩形几乎和 implementation 矩形一样高（shallow）。之后：interface 矩形矮，implementation 矩形高（deep）。
 
@@ -113,11 +113,11 @@ module 用带边框和标签的 `<div>`。箭头用绝对定位在相对容器�
 
 **符合这种风格的措辞：**
 
-- "Order intake module is shallow: interface nearly matches the implementation."
-- "Pricing leaks across the seam."
-- "Deepen: one interface, one place to test."
-- "Two adapters justify the seam: HTTP in prod, in-memory in tests."
+- “Order intake module is shallow: interface nearly matches the implementation.”
+- “Pricing leaks across the seam.”
+- “Deepen: one interface, one place to test.”
+- “Two adapters justify the seam: HTTP in prod, in-memory in tests.”
 
-**收益要点**用词汇表术语说出收益：*"locality: bugs concentrate in one module"*、*"leverage: one interface, N call sites"*、*"interface shrinks; implementation absorbs the wrappers"*。不要写 *"easier to maintain"* 或 *"cleaner code"*，因为这些词不在词汇表里，也不配占位置。
+**收益要点**用词汇表术语说出收益：*“locality: bugs concentrate in one module”*、*“leverage: one interface, N call sites”*、*“interface shrinks; implementation absorbs the wrappers”*。不要写 *“easier to maintain”* 或 *“cleaner code”*，因为这些词不在词汇表里，也不配占位置。
 
-不要含糊其辞，不要铺垫式开场，不要"值得注意的是……"。一句话能变成要点，就把它变成要点。一个要点能删，就删掉。一个术语不在 `/codebase-design` 词汇表里，就先从词汇表里找一个，而不是自造新词。
+不要含糊其辞，不要铺垫式开场，不要“值得注意的是……”。一句话能变成要点，就把它变成要点。一个要点能删，就删掉。一个术语不在 `/codebase-design` 词汇表里，就先从词汇表里找一个，而不是自造新词。

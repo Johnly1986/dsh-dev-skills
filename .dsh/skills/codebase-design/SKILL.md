@@ -9,13 +9,13 @@ description: 用于设计 deep module 的共享词汇。在用户想要设计或
 
 ## 词汇表
 
-严格使用这些术语：不要替换成 "component"、"service"、"API" 或 "boundary"。语言一致就是全部要点。
+严格使用这些术语：不要替换成 “component”、“service”、“API” 或 “boundary”。语言一致就是全部要点。
 
 **Module**：任何有 interface 和 implementation 的东西。刻意与尺度无关：一个函数、类、包，或跨 tier 的切片。*避免*：unit、component、service。
 
 **Interface**：调用者要正确使用这个 module 必须知道的一切：类型 signature，也包括不变量、顺序约束、错误模式、必需的配置，以及性能特征。*避免*：API、signature（太窄，它们只指类型级别上的表面）。
 
-**Implementation**：module 里面的东西，它的代码主体。区别于 **Adapter**：一个东西可以是小 adapter 配大 implementation（一个 Postgres 仓库），也可以是大 adapter 配小 implementation（一个内存 fake）。当话题是 seam 时用 "adapter"；否则用 "implementation"。
+**Implementation**：module 里面的东西，它的代码主体。区别于 **Adapter**：一个东西可以是小 adapter 配大 implementation（一个 Postgres 仓库），也可以是大 adapter 配小 implementation（一个内存 fake）。当话题是 seam 时用 “adapter”；否则用 “implementation”。
 
 **Depth**：interface 处的 leverage。调用者（或测试）每学一个 unit 的 interface 所能行使的行为量。当大量行为藏在一个小 interface 背后时，module 是 **deep** 的；当 interface 几乎和 implementation 一样复杂时，module 是 **shallow** 的。
 
@@ -105,8 +105,8 @@ description: 用于设计 deep module 的共享词汇。在用户想要设计或
 ## 被否决的框架
 
 - **把 depth 当作 implementation 行数与 interface 行数之比**（Ousterhout）：奖励把 implementation 灌水。我们改用的是 depth-as-leverage。
-- **把 "Interface" 当作 TypeScript 的 `interface` 关键字或一个类的公开方法**：太窄：这里的 interface 包含调用者必须知道的每一个事实。
-- **"Boundary"**：与 DDD 的限界上下文语义重载。说 **seam** 或 **interface**。
+- **把 “Interface” 当作 TypeScript 的 `interface` 关键字或一个类的公开方法**：太窄：这里的 interface 包含调用者必须知道的每一个事实。
+- **“Boundary”**：与 DDD 的限界上下文语义重载。说 **seam** 或 **interface**。
 
 ## 继续深入
 

@@ -10,6 +10,6 @@
 | `ready-for-human`          | `ready-for-human`    | 需要人来实现                             |
 | `wontfix`                  | `wontfix`            | 不会处理                                 |
 
-当技能提到某个角色时（例如 "apply the AFK-ready triage label"），用这张表里对应的标签字符串。
+当技能提到某个角色时（例如 “apply the AFK-ready triage label”），用这张表里对应的标签字符串。
 
 编辑“我们跟踪器里的标签”这一列，让它匹配你实际使用的任何词汇。
