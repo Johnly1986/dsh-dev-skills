@@ -18,7 +18,7 @@ test("user can checkout with valid cart", async () => {
 
 - 测试用户/调用者关心的行为
 - 只使用公共 API
-- 在内部重构中存活
+- 在内部重构后依然有效
 - 描述 WHAT，而不是 HOW
 - 每个测试一个逻辑断言
 

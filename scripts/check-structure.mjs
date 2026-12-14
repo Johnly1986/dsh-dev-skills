@@ -21,6 +21,19 @@ function walk(dir, out = []) {
   return out
 }
 
+function indents(body, pattern) {
+  const out = []
+  for (const match of body.matchAll(pattern)) out.push(match[1].length)
+  return out
+}
+
+// 把绝对缩进映射成嵌套层级（0 = 最外层）。中英文之间的整体偏移（如英文 3/1、中文 1/0）
+// 渲染等价，不应算差异；真正要抓的是「某一项被错误地缩进成上一项的子项」这种层级错位。
+function levels(values) {
+  const unique = [...new Set(values)].sort((a, b) => a - b)
+  return values.map((v) => unique.indexOf(v))
+}
+
 function stripFences(text) {
   const fences = []
   const body = text.replace(/```[\s\S]*?```/g, (block) => {
@@ -48,6 +61,8 @@ function profile(text) {
     links: (body.match(/\]\([^)]*\)/g) ?? []).map((l) => l.slice(2, -1)),
     listItems: (body.match(/^\s*[-*+] /gm) ?? []).length,
     orderedItems: (body.match(/^\s*\d+\. /gm) ?? []).length,
+    orderedIndent: levels(indents(body, /^(\s*)\d+\. /gm)),
+    listIndent: levels(indents(body, /^(\s*)[-*+] /gm)),
     tableRows: (body.match(/^\s*\|.*\|\s*$/gm) ?? []).length,
     xmlTags: (body.match(/<\/?[a-z][a-z0-9-]*>/gi) ?? []).map((t) => t.toLowerCase()),
   }
@@ -82,6 +97,8 @@ for (const enPath of walk(enRoot)) {
   check('链接目标', en.links, zh.links)
   check('无序列表项数量', en.listItems, zh.listItems)
   check('有序列表项数量', en.orderedItems, zh.orderedItems)
+  check('有序列表嵌套层级', en.orderedIndent, zh.orderedIndent)
+  check('无序列表嵌套层级', en.listIndent, zh.listIndent)
   check('表格行数量', en.tableRows, zh.tableRows)
   check('XML 标签', en.xmlTags, zh.xmlTags)
 }
