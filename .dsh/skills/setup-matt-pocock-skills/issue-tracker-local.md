@@ -22,7 +22,7 @@
 
 由 `/wayfinder` 使用。**地图**是一个文件，每张工单对应一个**子**文件。
 
-- **地图**：`.scratch/<effort>/map.md`（备注 / 至今的决策 / 迷雾正文）。
+- **地图**：`.scratch/<effort>/map.md`（Notes / Decisions-so-far / Fog 正文）。
 - **子工单**：`.scratch/<effort>/issues/NN-<slug>.md`，从 `01` 开始编号，问题写在正文里。一行 `Type:` 记录工单类型（`research`/`prototype`/`grilling`/`task`）；一行 `Status:` 记录 `claimed`/`resolved`。
 - **阻塞**：顶部附近的一行 `Blocked by: NN, NN`。当它列出的每个文件都是 `resolved` 时，工单解除阻塞。
 - **前沿**：扫描 `.scratch/<effort>/issues/`，找出未关闭、未阻塞、未认领的文件；按编号第一个胜出。

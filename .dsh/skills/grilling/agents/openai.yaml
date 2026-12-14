@@ -1,3 +1,3 @@
 interface:
   display_name: "追问"
-  short_description: "一轮一个问题地压力测试思路"
+  short_description: "一轮一组问题地压力测试思路"

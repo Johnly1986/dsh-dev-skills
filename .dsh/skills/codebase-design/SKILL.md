@@ -62,7 +62,7 @@ description: 设计 deep module 的共享词汇。在用户想要设计或改进
 - **Depth 是 interface 的属性，不是 implementation 的属性。** 一个 deep module 内部可以由小的、可 mock 的、可替换的部件组成；它们只是不属于 interface 的一部分。一个 module 可以有**内部 seam**（对它的 implementation 私有，被它自己的测试使用），也可以有位于它的 interface 处的**外部 seam**。
 - **删除测试。** 想象删掉这个 module。如果复杂度随之消失，它就是一个直通。如果复杂度在 N 个调用者那里重新出现，它就是值回成本的。
 - **interface 就是测试面。** 调用者和测试跨过同一个 seam。如果你想越过 interface 去测试，这个 module 的形状多半是错的。
-- **一个 adapter 意味着假想的 seam。两个 adapter 意味着真实的 seam。** 除非确实有东西在这个 seam 两侧发生变化，否则不要引入 seam。
+- **一个 adapter 意味着假想的 seam。两个 adapter 意味着真实的 seam。** 除非确实有东西在这个 seam 处发生变化，否则不要引入 seam。
 
 ## 为可测试性而设计
 

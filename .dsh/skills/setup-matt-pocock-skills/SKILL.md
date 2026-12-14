@@ -46,7 +46,7 @@ disable-model-invocation: true
 - **本地 markdown**：issue 以文件形式存放在本仓库的 `.scratch/<feature>/` 下（适合单人项目或没有 remote 的仓库）
 - **其他**（Jira、Linear 等）：请用户用一段话描述工作流；技能会把它记为自由格式的散文
 
-把这个选择记录在 `docs/agents/issue-tracker.md` 里。GitHub 和 GitLab 模板带一个“PR 作为请求界面”标志，默认为**关**。保持它关闭：想让外部 PR 进入分诊队列的用户之后可以在文件里翻转这个标志。
+把这个选择记录在 `docs/agents/issue-tracker.md` 里。GitHub 和 GitLab 模板带一个 "PRs as a request surface" 标志，默认为**关**。保持它关闭：想让外部 PR 进入分诊队列的用户之后可以在文件里翻转这个标志。
 
 GitHub 或 GitLab 跟踪器需要一个可达的仓库。当用户选了其中一个而没有 `git remote` 指向该主机时，向他们要仓库 URL 并接好（需要的话先 `git init`，再 `git remote add origin <url>`），然后再往下走。完成标准：在这个目录里 `gh repo view` / `glab repo view` 能打印出该项目；如果不能，停下来告诉用户缺了什么。
 
@@ -103,7 +103,7 @@ GitHub 或 GitLab 跟踪器需要一个可达的仓库。当用户选了其中�
 [one-line summary of layout: "single-context" or "multi-context"]. See `docs/agents/domain.md`.
 ```
 
-在 GitLab 上，把 `### Issue tracker` 摘要的结尾写成：“用 `pr` 技能编写合并请求（MR）描述。”
+在 GitLab 上，把 `### Issue tracker` 摘要的结尾写成："Write merge request (MR) descriptions with the `pr` skill."
 
 只有在 `triage` 已安装且 B 部分运行过时，才包含 `### Triage labels` 子块，并写 `docs/agents/triage-labels.md`。否则两者都省略。
 

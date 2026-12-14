@@ -14,9 +14,9 @@
 
 从 `git remote -v` 推断仓库；在克隆内运行时 `glab` 会自动做这件事。
 
-## 合并请求作为分诊界面
+## 合并请求作为分诊入口
 
-**MR 作为请求界面：no。** *（如果本仓库把外部合并请求当作功能请求，就设成 `yes`；`/triage` 读这个标志。）*
+**MRs as a request surface: no.** *（如果本仓库把外部合并请求当作功能请求，就设成 `yes`；`/triage` 读这个标志。）*
 
 设成 `yes` 时，MR 走与 issue 相同的标签和状态，使用对应的 `glab mr` 命令：
 
@@ -24,7 +24,7 @@
 - **列出待分诊的外部 MR**：`glab mr list -O json`，然后只保留作者不是项目成员/所有者的 MR（贡献者的 MR，而不是维护者正在进行的工作）。
 - **评论 / 打标签 / 关闭**：`glab mr note`、`glab mr update --label`/`--unlabel`、`glab mr close`。
 
-与 GitHub 不同，GitLab 给 issue 和 MR 分别编号，所以只要你知道维护者指的是哪个界面，`#42` 就不会有歧义。
+与 GitHub 不同，GitLab 给 issue 和 MR 分别编号，所以只要你知道维护者指的是哪一侧，`#42` 就不会有歧义。
 
 ## 当技能说“发布到 issue 跟踪器”时
 
@@ -38,7 +38,7 @@
 
 由 `/wayfinder` 使用。**地图**是一个单独的 issue，**子** issue 作为工单。
 
-- **地图**：一个打了 `wayfinder:map` 标签的单独 issue，承载备注 / 至今的决策 / 迷雾正文。`glab issue create --label wayfinder:map`。（在有原生 epic 的 GitLab 档位上，可以改由 epic 承载地图；打标签的 issue 在哪里都能用。）
+- **地图**：一个打了 `wayfinder:map` 标签的单独 issue，承载 Notes / Decisions-so-far / Fog 正文。`glab issue create --label wayfinder:map`。（在有原生 epic 的 GitLab 档位上，可以改由 epic 承载地图；打标签的 issue 在哪里都能用。）
 - **子工单**：描述顶部带 `Part of #<map>`、链接到地图（`glab issue create --linked-issues <map> --link-type relates_to`）并带 `wayfinder:<type>` 标签（`research`/`prototype`/`grilling`/`task`）的 issue。一旦被认领，该工单就指派给驱动它的开发者。
 - **阻塞**：GitLab 的**原生阻塞链接**，即规范的、UI 可见的表示。用 `/blocked_by #<n>` 快捷操作添加它，以 note 的形式发出（`glab issue note <child> --message "/blocked_by #<blocker>"`）。原生阻塞链接是 Premium/Ultimate 功能；在免费档上（或不可用时）退回到描述顶部的一行 `Blocked by: #<n>, #<n>`。当每个阻塞者都关闭时，工单解除阻塞。
 - **前沿查询**：用 `glab api projects/:id/issues/<map>/links` 列出地图的子工单，保留带 `wayfinder:<type>` 标签的未关闭 issue；去掉任何有未关闭阻塞者的：指向未关闭 issue 的原生 `blocked_by` 链接（`glab api projects/:id/issues/<child-iid>/links`）、`Blocked by` 行里的未关闭 issue、或者有指派的；按地图顺序第一个胜出。

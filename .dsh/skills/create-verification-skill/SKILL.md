@@ -12,7 +12,7 @@ disable-model-invocation: true
 
 从代码库回答这些问题，只在无法观察时才询问用户：
 
-- **界面：** 用户实际接触的是什么？Web UI、CLI/TUI、桌面应用、API、移动应用、库？一个仓库可以有多个；选出主要的那个，并记下其余的。
+- **接触面：** 用户实际接触的是什么？Web UI、CLI/TUI、桌面应用、API、移动应用、库？一个仓库可以有多个；选出主要的那个，并记下其余的。
 - **运行：** 应用在本地如何启动？优先用仓库自己写明的开发命令（package scripts、Makefile、README quickstart）。记下端口、环境变量、种子数据、鉴权。
 - **驱动：** agent 如何以编程方式与它交互？先考虑现成的测试框架——Playwright/Cypress 规格文件、expect 脚本、PTY 辅助工具、可用 curl 访问的端点、调试端口，之后才选通用操作步骤：Web 和 Electron 用浏览器/CDP，CLI/TUI 用 tmux/PTY 测试框架，服务用纯 HTTP。
 - **观察：** 能捕获哪些证据？截图、终端原始记录、响应体、日志、退出码、数据库状态。
