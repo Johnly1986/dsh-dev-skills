@@ -44,7 +44,7 @@ disable-model-invocation: true
 - **GitHub**：issue 存放在仓库的 GitHub Issues 里（使用 `gh` CLI）
 - **GitLab**：issue 存放在仓库的 GitLab Issues 里（使用 [`glab`](https://gitlab.com/gitlab-org/cli) CLI）
 - **本地 markdown**：issue 以文件形式存放在本仓库的 `.scratch/<feature>/` 下（适合单人项目或没有 remote 的仓库）
-- **其他**（Jira、Linear 等）：请用户用一段话描述工作流；技能会把它记为自由格式的散文
+- **其他**（Jira、Linear 等）：请用户用一段话描述工作流；技能会把它记为自由格式的文字描述
 
 把这个选择记录在 `docs/agents/issue-tracker.md` 里。GitHub 和 GitLab 模板带一个 "PRs as a request surface" 标志，默认为**关**。保持它关闭：想让外部 PR 进入分诊队列的用户之后可以在文件里翻转这个标志。
 

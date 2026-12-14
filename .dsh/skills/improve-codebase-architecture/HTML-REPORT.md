@@ -83,9 +83,9 @@ module 用带边框和标签的 `<div>`。箭头用绝对定位在相对容器�
 
 把水平条带（`h-12 border-l-4`）叠起来，展示一次调用穿过的各层。之前：6 个薄层，每层什么都不做。之后：1 条粗带，标上合并后的职责。
 
-### 体量图（适合"接口和实现一样宽"）
+### 体量图（适合"interface 和 implementation 一样宽"）
 
-每个 module 两个矩形：一个表示接口面积，一个表示实现。之前：接口矩形几乎和实现矩形一样高（浅）。之后：接口矩形矮，实现矩形高（深）。
+每个 module 两个矩形：一个表示 interface 面积，一个表示 implementation。之前：interface 矩形几乎和 implementation 矩形一样高（shallow）。之后：interface 矩形矮，implementation 矩形高（deep）。
 
 ### 调用图折叠
 

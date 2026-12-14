@@ -12,29 +12,29 @@ description: 构建并打磨项目的领域模型。在讨论代码库术语、�
 大多数仓库只有一个[限界上下文](https://martinfowler.com/bliki/BoundedContext.html)，取 DDD 的含义：
 
 ```
- /
- ├── GLOSSARY.md
- ├── docs/
- │   └── adr/
- │       ├── 0001-event-sourced-orders.md
- │       └── 0002-postgres-for-write-model.md
- └── src/
+/
+├── GLOSSARY.md
+├── docs/
+│   └── adr/
+│       ├── 0001-event-sourced-orders.md
+│       └── 0002-postgres-for-write-model.md
+└── src/
 ```
 
 如果根目录下存在 `GLOSSARY-MAP.md`，说明这个仓库有多个上下文。这张地图指向每个上下文所在的位置：
 
 ```
- /
- ├── GLOSSARY-MAP.md
- ├── docs/
- │   └── adr/                          ← system-wide decisions
- ├── src/
- │   ├── ordering/
- │   │   ├── GLOSSARY.md
- │   │   └── docs/adr/                 ← context-specific decisions
- │   └── billing/
- │       ├── GLOSSARY.md
- │       └── docs/adr/
+/
+├── GLOSSARY-MAP.md
+├── docs/
+│   └── adr/                          ← system-wide decisions
+├── src/
+│   ├── ordering/
+│   │   ├── GLOSSARY.md
+│   │   └── docs/adr/                 ← context-specific decisions
+│   └── billing/
+│       ├── GLOSSARY.md
+│       └── docs/adr/
 ```
 
 按需创建文件：只在你有东西要写的时候才创建。如果没有 `GLOSSARY.md`，就在第一个术语定下来时创建一个。如果没有 `docs/adr/`，就在需要第一个 ADR 时创建它。
