@@ -1,47 +1,47 @@
-# Notes verification map
+# Notes 验证地图
 
-This directory is the maintained source for verifying the user-facing behavior of Notes. Read the index before driving the app, then use the matching feature file as the recipe.
+本目录是验证 Notes 面向用户行为的长期维护真源。驱动应用之前先读索引，再用对应的功能文件作为配方。
 
-## Baseline preconditions
+## 基线前置条件
 
-- Launch Notes at `http://127.0.0.1:4173` with a disposable data directory.
-- Set `NOTES_DATA_DIR=/tmp/notes-verify-$RUN_ID` so concurrent runs do not share state.
-- Seed notes titled `Quarterly plan` and `Grocery list`.
-- Put `control-notes` and the `notes` CLI on `PATH`.
-- Run `control-notes doctor` and require the expected URL, data directory, and build revision.
-- Never drive an instance that was not started by this verification run.
+- 用一次性的数据目录在 `http://127.0.0.1:4173` 启动 Notes。
+- 设置 `NOTES_DATA_DIR=/tmp/notes-verify-$RUN_ID`，这样并发的运行不会共享状态。
+- 播种标题为 `Quarterly plan` 和 `Grocery list` 的笔记。
+- 把 `control-notes` 和 `notes` CLI 放到 `PATH` 上。
+- 运行 `control-notes doctor`，并要求 URL、数据目录和构建修订号符合预期。
+- 绝不驱动不是本次验证运行启动的实例。
 
-## Driving conventions
+## 驱动约定
 
-- Start every recipe from the baseline state unless its preconditions say otherwise.
-- Prefer ARIA roles and accessible names over CSS selectors or DOM position.
-- Treat every command as literal. Keep quoted names and flags unchanged.
-- Run browser actions through `control-notes browser`.
-- Run terminal actions through `control-notes cli -- <command>`.
-- Restore seeded data after a mutation. Do not remove proof artifacts during cleanup.
+- 除非前置条件另有说明，每条配方都从基线状态开始。
+- 优先用 ARIA 角色和无障碍名称，而不是 CSS 选择器或 DOM 位置。
+- 把每条命令都当作字面量。保持带引号的名称和参数不变。
+- 浏览器动作通过 `control-notes browser` 运行。
+- 终端动作通过 `control-notes cli -- <command>` 运行。
+- 变更之后恢复播种数据。清理期间不要移除证明产物。
 
-## Proof and skip reporting
+## 证明与跳过上报
 
-- Capture the user action and the resulting state, not only the final screen.
-- UI proof includes an ARIA snapshot and a screenshot with the app identity visible.
-- CLI proof includes the command, stdout, stderr, and exit code.
-- Mutation proof includes a read-only second view of the stored value.
-- Record the feature ID and entry point used with every artifact.
-- Report an unreachable path with the attempted command and the unmet precondition.
-- Do not report a skipped entry point as verified through a different path.
+- 捕获用户动作和结果状态，而不只是最终屏幕。
+- UI 证明包含一份 ARIA snapshot 和一张能看到应用身份的截图。
+- CLI 证明包含命令、标准输出、标准错误和退出码。
+- 变更证明包含对已存值的一次只读的第二视图。
+- 每个产物都记录所用的功能 ID 和入口。
+- 报告走不通的路径时带上试过的命令和未满足的前置条件。
+- 不要因为走了另一条路径，就把跳过的入口报成已验证。
 
-## Feature entry contract
+## 功能条目契约
 
-Each feature file starts with an H1 title and one paragraph describing the user-visible behavior. It then uses exactly four H2 sections in this order.
+每个功能文件以一个 H1 标题开头，加一段描述用户可见行为的文字。然后严格按以下顺序使用四个 H2 小节。
 
-1. `Sub-features` lists short IDs with one line for each behavior.
-2. `How to get to it (user POV)` lists every user entry point.
-3. `Driving it with <harness>` starts with `Preconditions:` and uses labeled bullets that pair each user action with an exact command and observable result.
-4. `Gotchas` lists traps that can waste or invalidate a verification run.
+1. `Sub-features` 列出简短 ID，每个行为一行。
+2. `How to get to it (user POV)` 列出每个用户入口。
+3. `Driving it with <harness>` 以 `Preconditions:` 开头，并用带标签的条目把每个用户动作与确切命令和可观察结果配对。
+4. `Gotchas` 列出可能浪费或作废一次验证运行的陷阱。
 
-Keep implementation details out of the map. Name only user paths, stable handles, required state, commands, and observable proof.
+把实现细节留在地图之外。只写用户路径、稳定句柄、必需状态、命令和可观察的证明。
 
-## Features
+## 功能
 
-- [Create a note](./create-note.md) covers browser and CLI creation, cancellation, persistence, and cleanup.
-- [Search notes](./search.md) covers toolbar, keyboard, and CLI search with matching, empty, and clear states.
+- [创建笔记](./create-note.md) 覆盖浏览器和 CLI 创建、取消、持久化与清理。
+- [搜索笔记](./search.md) 覆盖工具栏、键盘和 CLI 搜索，以及匹配、空和清除状态。

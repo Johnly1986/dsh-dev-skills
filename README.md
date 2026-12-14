@@ -2,7 +2,9 @@
 
 给 DeepSeek Harness 用的一套开发技能，覆盖「需求设计」和「计划实施」两段流程。
 
-**14 个技能全部是上游仓库的原样文件，逐字节复制，没有改写、没有翻译。**
+**14 个技能译自两个上游仓库，正文和 `description` 已全部中文化。**
+
+翻译遵守三条约束：不改变原文表述内容、不增加原文没有的内容、Markdown 结构与代码块逐字保留。术语统一按 [docs/术语表.md](docs/术语表.md)。
 
 ## 两条主线
 
@@ -95,6 +97,14 @@ node scripts/validate-skills.mjs
 
 检查 frontmatter、命名、描述长度、调用策略、README 索引是否一致。DSH 不认识的 frontmatter 键只提示，不算失败。
 
+翻译时用来比对结构：
+
+```bash
+node scripts/check-structure.mjs <英文根目录> <中文根目录>
+```
+
+比对标题层级、代码块、内联代码、链接、列表项、表格行、XML 标签数量是否与英文原文一致。
+
 ## 目录结构
 
 ```text
@@ -129,7 +139,17 @@ dsh-dev-skills/
 | `grill-me`、`to-spec`、`to-tickets`、`tdd`、`handoff`、`retro`、`improve-codebase-architecture` | [mattpocock/skills](https://github.com/mattpocock/skills)，MIT，commit `dc4eb4d` |
 | `in-your-own-words`、`reframe`、`sharpen`、`create-verification-skill`、`bro`、`correct`、`no-prose` | [cursor/plugins](https://github.com/cursor/plugins) 的 `pstack/skills`，`main` 分支 |
 
-**许可风险**：`cursor/plugins` 仓库根目录没有 LICENSE 文件，许可状态不明确。原样复制比改写更直接地触及这个问题。这个仓库如果要公开发布，请先确认上游许可。
+这批文件是上游的**中文译本**，属于衍生作品。
+
+**许可风险**：`cursor/plugins` 仓库根目录没有 LICENSE 文件，许可状态不明确。翻译不构成规避。这个仓库如果要公开发布，请先确认上游许可。
+
+## 翻译留下的已知取舍
+
+- `seam`、`tracer bullet`、`tight`、`mock`、`lint`、`branch`、`snapshot` 等词保留英文，因为它们在中文技术语料里没有稳定对应概念，翻译会削弱作为锚点的作用。
+- `create-verification-skill` 的四个 H2（`Sub-features`、`How to get to it (user POV)`、`Driving it with <harness>`、`Gotchas`）保留英文，因为 SKILL.md 把它们当字面字符串引用。
+- `improve-codebase-architecture` 报告里要求「严格使用」的架构词汇表保留英文，因为它的真源是英文的 `/codebase-design` 技能。
+- `to-spec` 的模板占位符 `<actor>`、`<feature>`、`<benefit>` 译成了 `<角色>`、`<功能>`、`<收益>`，其余 XML 标签名保留英文。
+- 工单和规格的字段名（`要做什么`、`被阻塞于`、`状态`、`问题陈述` 等）译成了中文，因此**产出的工件是中文的**，与英文版工具链不兼容。
 
 ## 加技能
 

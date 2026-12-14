@@ -1,75 +1,75 @@
 ---
 name: to-spec
-description: "Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed."
+description: "把当前对话变成一份规格并发布到项目 issue 跟踪器：不访谈，只综合你已经讨论过的内容。"
 disable-model-invocation: true
 ---
 
-This skill takes the current conversation context and codebase understanding and produces a spec. Do NOT interview the user; just synthesize what you already know.
+这个技能取当前对话上下文和对代码库的理解，产出一份规格。绝不访谈用户；只综合你已经知道的内容。
 
-The issue tracker and triage label vocabulary should have been provided to you. If not, tell the user to run `/setup-matt-pocock-skills`.
+issue 跟踪器和分诊标签词汇应该已经提供给你。如果没有，告诉用户去运行 `/setup-matt-pocock-skills`。
 
-## Process
+## 流程
 
-1. Explore the repo to understand the current state of the codebase, if you haven't already. Use the project's domain glossary vocabulary throughout the spec, and respect any ADRs in the area you're touching.
+1. 如果还没有，就探索仓库以了解代码库的当前状态。整份规格都使用项目的领域词汇表用词，并遵守你所改动区域的任何 ADR。
 
-2. Sketch out the seams at which you're going to test the feature. Existing seams should be preferred to new ones. Use the highest seam possible. If new seams are needed, propose them at the highest point you can. The fewer seams across the codebase, the better - the ideal number is one.
+2. 勾勒出你打算在哪些 seam 上测试这个功能。已有的 seam 优先于新建的 seam。尽量用最高的 seam。如果需要新的 seam，就在你能做到的最高位置提出。代码库里的 seam 越少越好——理想数量是一个。
 
-Check with the user that these seams match their expectations.
+和用户确认这些 seam 是否符合他们的预期。
 
-3. Write the spec using the template below, then publish it to the project issue tracker. Apply the `ready-for-agent` triage label - no need for additional triage.
+3. 用下面的模板写规格，然后发布到项目 issue 跟踪器。贴上 `ready-for-agent` 分诊标签——不需要额外分诊。
 
 <spec-template>
 
-## Problem Statement
+## 问题陈述
 
-The problem that the user is facing, from the user's perspective.
+用户面临的问题，从用户视角写。
 
-## Solution
+## 解决方案
 
-The solution to the problem, from the user's perspective.
+这个问题的解法，从用户视角写。
 
-## User Stories
+## 用户故事
 
-A LONG, numbered list of user stories. Each user story should be in the format of:
+一份长长的、带编号的用户故事列表。每条用户故事都应采用如下格式：
 
-1. As an <actor>, I want a <feature>, so that <benefit>
+1. 作为<角色>，我想要<功能>，以便<收益>
 
 <user-story-example>
-1. As a mobile bank customer, I want to see balance on my accounts, so that I can make better informed decisions about my spending
+1. 作为手机银行客户，我想看到我账户上的余额，以便我能对自己的消费做出更知情的决定
 </user-story-example>
 
-This list of user stories should be extremely extensive and cover all aspects of the feature.
+这份用户故事列表应当极其详尽，覆盖这个功能的各个方面。
 
-## Implementation Decisions
+## 实现决策
 
-A list of implementation decisions that were made. This can include:
+一份已做出的实现决策列表。可以包括：
 
-- The modules that will be built/modified
-- The interfaces of those modules that will be modified
-- Technical clarifications from the developer
-- Architectural decisions
-- Schema changes
-- API contracts
-- Specific interactions
+- 将要新建/修改的模块
+- 这些模块中将要修改的接口
+- 来自开发者的技术澄清
+- 架构决策
+- schema 变更
+- API 契约
+- 具体的交互
 
-Do NOT include specific file paths or code snippets. They may end up being outdated very quickly.
+绝不包含具体文件路径或代码片段。它们可能很快就会过时。
 
-Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it within the relevant decision and note briefly that it came from a prototype. Trim to the decision-rich parts, not a working demo, just the important bits.
+例外：如果原型产出的片段比散文更精确地编码了一个决策（状态机、reducer、schema、类型形状），就把它内联到相关决策里，并简短注明它来自原型。只保留决策信息密集的部分，不要可运行的演示，只要关键的那几块。
 
-## Testing Decisions
+## 测试决策
 
-A list of testing decisions that were made. Include:
+一份已做出的测试决策列表。包括：
 
-- A description of what makes a good test (only test external behavior, not implementation details)
-- Which modules will be tested
-- Prior art for the tests (i.e. similar types of tests in the codebase)
+- 对什么算好测试的描述（只测外部行为，不测实现细节）
+- 哪些模块将被测试
+- 这些测试的先例（即代码库中类似类型的测试）
 
-## Out of Scope
+## 范围外
 
-A description of the things that are out of scope for this spec.
+描述这份规格范围外的事项。
 
-## Further Notes
+## 补充说明
 
-Any further notes about the feature.
+关于这个功能的任何补充说明。
 
 </spec-template>
