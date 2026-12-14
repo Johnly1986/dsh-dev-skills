@@ -22,7 +22,7 @@ disable-model-invocation: true
 
 ## 2. 生成技能
 
-写 `.cursor/skills/verify-<app>/SKILL.md`，带 YAML frontmatter（`name: verify-<app>`，以及一个点名应用、界面和何时该找它的 `description`——没有 frontmatter，技能永远不会注册），并包含以下小节，每一节都立足于访谈实际发现的内容（不留占位符）：
+写 `.cursor/skills/verify-<app>/SKILL.md`，带 YAML frontmatter（`name: verify-<app>`，以及一个点名应用、接触面和何时该找它的 `description`——没有 frontmatter，技能永远不会注册），并包含以下小节，每一节都立足于访谈实际发现的内容（不留占位符）：
 
 - **启动：** 为验证而启动应用的确切命令，以及如何判断它已就绪（一行日志、一个提示符）。启动必须从空数据目录到达可用状态，包括所有迁移和种子数据。就绪意味着可用，而不只是有个进程应答。数据库健康检查可能通过，而它的初始化脚本还在跑。包含拆除。对短生命周期的 CLI 或 TUI，没有需要保活的服务器：启动意味着先构建一次二进制（或安装依赖），然后每次驱动都在自己隔离的 PTY 或 tmux 会话里开始。
 - **自检：** 一个只读检查，回答"这个实例值得驱动吗？"——进程在跑、版本/构建正确、端口归我们所有、鉴权有效。只要有任何不对劲，agent 就先跑它。
