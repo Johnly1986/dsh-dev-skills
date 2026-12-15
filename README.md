@@ -2,7 +2,7 @@
 
 **把一句说不清的需求，做成能验收的改动。**
 
-你在用 DeepSeek Harness（DSH）写代码，这套中文技能（18 个）帮你把活儿干完整：先把需求问清楚，再写规格、拆工单，然后按测试驱动去实现、验证、交接。其中 13 个在 `/` 菜单里直接能用，另外 5 个是模型自己会调的依赖技能。
+DeepSeek Harness（DSH）开发技能，这套技能帮你把活儿干完整：先把需求问清楚，再写规格、拆工单，然后按测试驱动去实现、验证、交接。技能在 `/` 菜单里直接能用。
 
 ## 两条主线
 
@@ -36,6 +36,13 @@
 
 ```bash
 node scripts/install-skills.mjs
+```
+
+或
+
+```bash
+// 会话里告诉输入
+安装 skills ，仓库地址：https://github.com/Johnly1986/dsh-dev-skills
 ```
 
 装完在 DSH 里输入 `/grill-me`，或者下面清单里的任意一个命令。头一回用工程技能之前，先让 agent 跑一下 `setup-matt-pocock-skills`，把当前仓库的 issue 跟踪器、分诊标签、领域文档配好。
@@ -100,10 +107,7 @@ node scripts/validate-skills.mjs
 - [mattpocock/skills](https://github.com/mattpocock/skills)（MIT，commit `dc4eb4d`）：`grill-me`、`grilling`、`to-spec`、`to-tickets`、`tdd`、`handoff`、`retro`、`improve-codebase-architecture`、`domain-modeling`、`codebase-design`、`writing-for-agents`、`setup-matt-pocock-skills`。
 - [cursor/plugins](https://github.com/cursor/plugins) 的 `pstack/skills`：`in-your-own-words`、`reframe`、`sharpen`、`create-verification-skill`、`bro`、`correct`。
 
-**许可提醒**：`cursor/plugins` 现在没有仓库级 LICENSE 文件，许可状态不清楚。翻译不改变上游的许可要求；公开发布或再分发之前，请先确认上游许可。
-
 ## 参与
 
 - 技能调不起来、翻译有偏差、依赖断了：欢迎[提 Issue](https://github.com/Johnly1986/dsh-dev-skills/issues)。
-- 想加技能：在 `.dsh/skills/<name>/SKILL.md` 写好 frontmatter，在本 README 登记一行，然后跑 `node scripts/validate-skills.mjs`。
 - 这套流程对你有用的话，欢迎[点个 Star](https://github.com/Johnly1986/dsh-dev-skills/stargazers)支持。
