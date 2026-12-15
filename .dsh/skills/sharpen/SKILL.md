@@ -1,6 +1,6 @@
 ---
 name: sharpen
-description: "帮你把妄想式的需求，打磨提示成更深入、方法明确、结果可验证的任务清单。"
+description: "妄想式需求打磨成更深入、方法明确、结果可验证的任务清单"
 disable-model-invocation: true
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: retro
-description: "对一次编码会话做复盘。"
+description: "对一次编码会话做复盘"
 disable-model-invocation: true
 ---
 
