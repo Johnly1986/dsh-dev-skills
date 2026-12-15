@@ -1,6 +1,7 @@
 ---
 name: codebase-design
 description: 用于设计 deep module 的共享词汇。在用户想要设计或改进某个 module 的 interface、寻找深化机会、决定 seam 放在哪里、让代码更可测试或更便于 AI 导航时使用，或在另一个技能需要 deep module 词汇时使用。
+user-invocable: false
 ---
 
 # 代码库设计

@@ -1,6 +1,7 @@
 ---
 name: writing-for-agents
 description: 为 agent 写文档。在创建或编辑技能、或修改 AGENTS.md 或 CLAUDE.md 时使用。
+user-invocable: false
 ---
 
 写任何 agent 会消费的文档时的参考：技能、`AGENTS.md` / `CLAUDE.md`、通过指针到达的文档。包装方式不同，写法不变：同样的杠杆让每一种都可预测，因为 agent 每次运行走的是同一个*过程*，而不是产出同样的结果。
