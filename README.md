@@ -80,18 +80,6 @@ node scripts/install-skills.mjs --target <目录>
 | `retro` | 复盘这次会话，改善以后的环境和方法 |
 | `improve-codebase-architecture` | 找出代码里值得重构的地方，一起讨论方向 |
 
-### 依赖技能（模型自己调，不在 `/` 菜单里）
-
-| 技能 | 作用 |
-| --- | --- |
-| `grilling` | 访谈原语：设计树、前沿、轮次；事实 agent 去查，决策留给你 |
-| `domain-modeling` | 打磨领域模型、词汇表和 ADR |
-| `codebase-design` | deep module 那套设计词汇：module / interface / depth / seam / adapter / leverage / locality |
-| `setup-matt-pocock-skills` | 配置 issue 跟踪器、分诊标签、领域文档 |
-| `writing-for-agents` | 怎么给 agent 写技能和文档 |
-
-`grill-me` 只是 `grilling` 的一层壳，自己不带访谈逻辑。这 5 个不用你手输 `/`，模型需要时会自己调。
-
 ## 验证
 
 ```bash
