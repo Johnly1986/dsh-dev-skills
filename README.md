@@ -19,12 +19,12 @@ DeepSeek Harness（DSH）开发工作流技能精选，这套技能帮你把项�
   /to-tickets         拆成有依赖关系的任务
 
 计划实施
-  /create-verification-skill  建立真实功能验证流程
-  /tdd                       用失败测试推动实现
-  /handoff                   交接给新会话 / 另一个 agent
-  /bro                       把上一条回复用大白话重说
-  /correct                   把反复犯的错变成强制约束
-  /retro                     复盘会话，改善环境和方法
+  /create-verification-skill      建立真实功能验证流程
+  /tdd                            用失败测试推动实现
+  /handoff                        交接给新会话 / 另一个 agent
+  /bro                            把上一条回复用大白话重说
+  /correct                        把反复犯的错变成强制约束
+  /retro                          复盘会话，改善环境和方法
   /improve-codebase-architecture  找架构改进点并讨论方向
 ```
 
