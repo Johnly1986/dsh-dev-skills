@@ -6,29 +6,26 @@ DeepSeek Harness（DSH）开发工作流技能精选，这套技能帮你把项�
 
 ```text
 需求设计
-  /in-your-own-words  复述需求，确认理解
+  需求复述（/in-your-own-words）  复述需求，确认理解
         ↓
-  /grill-me           持续追问，把想法问清楚
+  需求访谈（/grill-me）           持续追问，把想法问清楚
         ↓
-  /reframe            学会专业词汇，用更准的语言重述
+  专业复述（/reframe）            学会专业词汇，用更准的语言重述
         ↓
-  /sharpen            把提示词打磨得更深、可验证
+  需求挖掘（/sharpen）            把提示词打磨得更深、可验证
         ↓
-  /to-spec            写正式规格
+  规格整理（/to-spec）            写正式规格
         ↓
-  /to-tickets         拆成有依赖关系的任务
+  工单拆分（/to-tickets）         拆成有依赖关系的任务
 
 计划实施
-  /create-verification-skill      建立真实功能验证流程
-  /tdd                            用失败测试推动实现
-  /handoff                        交接给新会话 / 另一个 agent
-  /bro                            把上一条回复用大白话重说
-  /correct                        把反复犯的错变成强制约束
-  /retro                          复盘会话，改善环境和方法
-  /improve-codebase-architecture  找架构改进点并讨论方向
-
-需求设计
-  ……
+  验证技能（/create-verification-skill）      建立真实功能验证流程
+  测试驱动开发（/tdd）                        用失败测试推动实现
+  会话交接（/handoff）                        交接给新会话 / 另一个 agent
+  大白话复述（/bro）                          把上一条回复用大白话重说
+  构建护栏（/correct）                        把反复犯的错变成强制约束
+  会话复盘（/retro）                          复盘会话，改善环境和方法
+  架构探索（/improve-codebase-architecture）  找架构改进点并讨论方向
 ```
 
 ## 快速开始
@@ -45,7 +42,7 @@ node scripts/install-skills.mjs
 安装 skills ，仓库地址：https://github.com/Johnly1986/dsh-dev-skills
 ```
 
-装完在 DSH 里输入 `/grill-me`，或者下面清单里的任意一个命令。头一回用工程技能之前，先让 agent 跑一下 `setup-matt-pocock-skills`，把当前仓库的 issue 跟踪器、分诊标签、领域文档配好。
+装完在 DSH 里打开 `/` 菜单，选择「需求访谈」开始；也可以直接输入 `/grill-me`。头一回用工程技能之前，先让 agent 跑一下 `setup-matt-pocock-skills`，把当前仓库的 issue 跟踪器、分诊标签、领域文档配好。
 
 不想用了，或者想装到别的地方：
 
@@ -62,23 +59,23 @@ node scripts/install-skills.mjs --target <目录>
 
 ## 技能清单
 
-`/` 菜单里的 13 个（`tdd` 模型也能自己调）：
+`/` 菜单里显示中文名，实际命令仍是英文 id；从 `/` 菜单选择会自动填入。13 个菜单技能如下（「测试驱动开发」`/tdd` 也可由模型调用）：
 
-| 技能 | 作用 |
-| --- | --- |
-| `in-your-own-words` | 用自己的话复述目标，确认没理解错 |
-| `grill-me` | 一直追问，把计划或设计问清楚 |
-| `reframe` | 用专业说法重写需求描述 |
-| `sharpen` | 把任务做深，并重写提示词 |
-| `to-spec` | 把聊清楚的内容整理成正式规格 |
-| `to-tickets` | 拆成有前后依赖的工单（tracer bullet） |
-| `create-verification-skill` | 给项目生成一套能反复跑的真实功能验证 |
-| `tdd` | 测试驱动开发：先红、再绿、再重构 |
-| `handoff` | 整理交接材料，让下一个 agent 能接着干 |
-| `bro` | 用大白话把上一条回复再说一遍 |
-| `correct` | 把老犯的错变成硬性约束 |
-| `retro` | 复盘这次会话，改善以后的环境和方法 |
-| `improve-codebase-architecture` | 找出代码里值得重构的地方，一起讨论方向 |
+| 菜单显示名 | 命令 | 作用 |
+| --- | --- | --- |
+| 需求复述 | `/in-your-own-words` | 用自己的话复述目标，确认没理解错 |
+| 需求访谈 | `/grill-me` | 一直追问，把计划或设计问清楚 |
+| 专业复述 | `/reframe` | 用专业说法重写需求描述 |
+| 需求挖掘 | `/sharpen` | 把任务做深，并重写提示词 |
+| 规格整理 | `/to-spec` | 把聊清楚的内容整理成正式规格 |
+| 工单拆分 | `/to-tickets` | 拆成有前后依赖的工单（tracer bullet） |
+| 验证技能 | `/create-verification-skill` | 给项目生成一套能反复跑的真实功能验证 |
+| 测试驱动开发 | `/tdd` | 测试驱动开发：先红、再绿、再重构 |
+| 会话交接 | `/handoff` | 整理交接材料，让下一个 agent 能接着干 |
+| 大白话复述 | `/bro` | 用大白话把上一条回复再说一遍 |
+| 构建护栏 | `/correct` | 把老犯的错变成硬性约束 |
+| 会话复盘 | `/retro` | 复盘这次会话，改善以后的环境和方法 |
+| 架构探索 | `/improve-codebase-architecture` | 找出代码里值得重构的地方，一起讨论方向 |
 
 ## 验证
 
