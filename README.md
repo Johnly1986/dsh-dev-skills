@@ -1,14 +1,8 @@
 # dsh-dev-skills
 
-给 DeepSeek Harness 用的一套开发技能，覆盖「需求设计」和「计划实施」两段流程。
+**把一句模糊需求，推进成可验收的改动。**
 
-**18 个技能译自两个上游仓库，正文和 `description` 已全部中文化。**
-
-翻译遵守三条约束：不改变原文表述内容、不增加原文没有的内容、Markdown 结构与代码块逐字保留。术语统一按 [docs/术语表.md](docs/术语表.md)。
-
-共 **18 个**技能：13 个按规划移植，另加 5 个用来补齐上游的依赖链——`grilling`、`codebase-design`、`domain-modeling`、`writing-for-agents`、`setup-matt-pocock-skills`。没有它们，多个技能会在中途调用不存在的技能而空转。最初的 `no-prose` 及其依赖 `principle-encode-lessons-in-structure` 已移除；`poteto-mode` 从未引入。
-
-本仓库中这 13 个规划技能对用户可见；5 个依赖技能带 `user-invocable: false`，不出现在 `/` 菜单里，仍可由模型通过 `skill` 工具调用。DSH 自带的系统技能不在本仓库内；本机已另行把它们从 `/` 菜单隐藏，让菜单只剩这 13 个。需要配置本仓库时，直接让 agent 调用 `setup-matt-pocock-skills`。
+给正在用 DeepSeek Harness（DSH）做真实开发的人：一套中文开发技能（18 个），覆盖需求澄清、写规格、拆工单、测试驱动实现、验证和交接。13 个技能可直接在 `/` 菜单调用，另外 5 个依赖技能由模型按需调用。
 
 ## 两条主线
 
@@ -36,137 +30,80 @@
   /improve-codebase-architecture  找架构改进点并讨论方向
 ```
 
-## 技能一览
+## 快速开始
 
-### 需求设计
-
-| 技能 | 触发 | 作用 |
-| --- | --- | --- |
-| `in-your-own-words` | 用户 `/in-your-own-words` | 用自己的话复述目标和问题 |
-| `grill-me` | 用户 `/grill-me` | 持续追问，把模糊的想法问清楚 |
-| `reframe` | 用户 `/reframe` | 教专业术语，用更准的语言重写需求描述 |
-| `sharpen` | 用户 `/sharpen` | 把提示词打磨得更深、方法明确、结果可验证 |
-| `to-spec` | 用户 `/to-spec` | 把已讨论清楚的内容整理成正式规格 |
-| `to-tickets` | 用户 `/to-tickets` | 拆成工作量合适、依赖明确的任务 |
-
-### 计划实施
-
-| 技能 | 触发 | 作用 |
-| --- | --- | --- |
-| `create-verification-skill` | 用户 `/create-verification-skill` | 为项目生成可重复执行的真实功能验证技能 |
-| `tdd` | 模型 / 用户 `/tdd` | 用失败测试逐步推动实现 |
-| `handoff` | 用户 `/handoff` | 整理成交接材料，让新会话或另一个 agent 接手 |
-| `bro` | 用户 `/bro` | 把上一条回复用大白话重说 |
-| `correct` | 用户 `/correct` | 把反复犯的错误变成可强制执行的约束 |
-| `retro` | 用户 `/retro` | 复盘会话，改善后续工作的环境和方法 |
-| `improve-codebase-architecture` | 用户 `/improve-codebase-architecture` | 找值得改进的代码结构并讨论重构方向 |
-
-### 依赖技能（模型可调用，不出现在 `/` 菜单）
-
-| 技能 | 触发 | 作用 |
-| --- | --- | --- |
-| `grilling` | 模型 | 访谈原语：设计树、前沿、轮次、事实与决策分工 |
-| `domain-modeling` | 模型 | 主动打磨领域模型：挑战术语、写词汇表、按条件写 ADR |
-| `codebase-design` | 模型 | 深模块词汇表：module / interface / depth / seam / adapter / leverage / locality |
-| `setup-matt-pocock-skills` | 模型 | 每仓库一次：配置 issue 跟踪器、分诊标签、领域文档布局 |
-| `writing-for-agents` | 模型 | 写 agent 消费的文档的方法论：上下文指针、两种负载、信息层级、完成标准、剪枝 |
-
-13 个菜单技能中，`tdd` 同时是模型可触发的；其余 12 个是「仅用户触发」，只有输入 `/名字` 才会运行。
-
-`grill-me` 是 `grilling` 的 7 行包装：它自己不含任何访谈逻辑，只负责把 `grilling` 调起来。
-
-## 未包含的上游引用
-
-删掉 `no-prose` 及其依赖后，仓库内技能的硬调用链都指向已安装的技能。`setup-matt-pocock-skills` 的模板文件里仍会提到 `/triage`、`/wayfinder`、`/grill-with-docs`，但那只是说明（「这个配置被 `/triage` 读取」），不是硬调用，缺失时配置照样能正确写入。
-
-## 安装
-
-仓库本身就是 DSH 项目：把 `E:\nodeproject\dsh-dev-skills` 作为工作区打开时，`.dsh/skills` 下的技能直接可用。
-
-想在所有项目里用，装到用户级：
+把本仓库作为 DSH 工作区打开时，`.dsh/skills` 下的技能立即可用。想在所有项目里使用，安装到用户级（默认 `$DSH_HOME/skills`，否则 `~/.dsh/skills`）：
 
 ```bash
 node scripts/install-skills.mjs
+```
+
+之后在 DSH 里输入 `/grill-me` 或下方技能清单中的任一命令。首次使用工程技能前，让 agent 执行 `setup-matt-pocock-skills`，配置当前仓库的 issue 跟踪器、分诊标签和领域文档。
+
+卸载或指定其他目录：
+
+```bash
 node scripts/install-skills.mjs --uninstall
 node scripts/install-skills.mjs --target <目录>
 ```
 
-## 校验
+## 为什么是这套
+
+- **完整链路**：技能之间有依赖关系；上游缺失的 5 个依赖技能已补齐，调用不会中途落空。
+- **DSH 原生交互**：访谈和确认通过 DSH 的 `ask_user_question` 弹框进行，需要你决策时不会被埋在正文里。
+- **中文且可校验**：正文和 `description` 已中文化，术语约定见 [docs/术语表.md](docs/术语表.md)；仓库自带安装和校验脚本。
+
+## 技能清单
+
+`/` 菜单中的 13 个技能（`tdd` 也可由模型调用）：
+
+| 技能 | 作用 |
+| --- | --- |
+| `in-your-own-words` | 复述目标，确认理解 |
+| `grill-me` | 持续追问，把计划或设计问清楚 |
+| `reframe` | 用专业术语重写需求描述 |
+| `sharpen` | 把任务做深并重写提示词 |
+| `to-spec` | 把已讨论内容整理成正式规格 |
+| `to-tickets` | 拆成有阻塞边的 tracer-bullet 工单 |
+| `create-verification-skill` | 生成项目本地的真实功能验证技能 |
+| `tdd` | 测试驱动开发（红-绿-重构） |
+| `handoff` | 整理交接材料，交给下一个 agent |
+| `bro` | 用平实的人话复述上一条消息 |
+| `correct` | 把反复犯的错变成强制约束 |
+| `retro` | 复盘会话，改善环境和方法 |
+| `improve-codebase-architecture` | 寻找代码深化机会并讨论重构 |
+
+### 依赖技能（模型调用，不出现在 `/` 菜单）
+
+| 技能 | 作用 |
+| --- | --- |
+| `grilling` | 访谈原语：设计树、前沿、轮次、事实与决策分工 |
+| `domain-modeling` | 打磨领域模型、词汇表与 ADR |
+| `codebase-design` | deep module 设计词汇：module / interface / depth / seam / adapter / leverage / locality |
+| `setup-matt-pocock-skills` | 配置 issue 跟踪器、分诊标签和领域文档 |
+| `writing-for-agents` | 写 agent 技能与文档的方法论 |
+
+`grill-me` 是 `grilling` 的薄包装，自身不含访谈逻辑。5 个依赖技能不需要手动输入 `/`，由模型在需要时调用。
+
+## 验证
 
 ```bash
 node scripts/validate-skills.mjs
 ```
 
-检查 frontmatter、命名、描述长度、调用策略、README 索引是否一致，并打印用户菜单技能（当前应为 13 个）。DSH 不认识的 frontmatter 键只提示，不算失败；`description` 超过 24 字符会提示（摘要目标约 20 字符）。
-
-翻译时用来比对结构：
-
-```bash
-node scripts/check-structure.mjs <英文根目录> <中文根目录>
-```
-
-比对标题层级、代码块、内联代码、链接、列表项、表格行、XML 标签数量是否与英文原文一致。
-
-## 目录结构
-
-```text
-dsh-dev-skills/
-├── .dsh/skills/
-│   ├── in-your-own-words/SKILL.md
-│   ├── grill-me/            SKILL.md + agents/openai.yaml
-│   ├── grilling/            SKILL.md + agents/openai.yaml
-│   ├── reframe/SKILL.md
-│   ├── domain-modeling/     SKILL.md + ADR-FORMAT.md + GLOSSARY-FORMAT.md + agents/
-│   ├── codebase-design/     SKILL.md + DEEPENING.md + DESIGN-IT-TWICE.md + agents/
-│   ├── setup-matt-pocock-skills/  SKILL.md + domain.md + issue-tracker-{github,gitlab,local}.md + triage-labels.md + agents/
-│   ├── writing-for-agents/  SKILL.md + SKILL-MECHANICS.md + agents/
-│   ├── sharpen/SKILL.md
-│   ├── to-spec/             SKILL.md + agents/openai.yaml
-│   ├── to-tickets/          SKILL.md + agents/openai.yaml
-│   ├── create-verification-skill/  SKILL.md + references/feature-map-example/
-│   ├── tdd/                 SKILL.md + tests.md + mocking.md + agents/openai.yaml
-│   ├── handoff/             SKILL.md + agents/openai.yaml
-│   ├── bro/SKILL.md
-│   ├── correct/SKILL.md
-│   ├── retro/               SKILL.md + agents/openai.yaml
-│   └── improve-codebase-architecture/  SKILL.md + HTML-REPORT.md + agents/openai.yaml
-├── scripts/
-│   ├── validate-skills.mjs
-│   ├── check-structure.mjs
-│   └── install-skills.mjs
-├── docs/
-│   ├── 术语表.md
-│   └── 指令遵循测试报告.md
-└── README.md
-```
-
-`agents/openai.yaml` 是上游给 Codex 用的界面元数据，DSH 会忽略它，保留是为了保持原样。
+检查 frontmatter、命名、描述长度、调用策略和 README 索引，并确认 `/` 菜单技能数为 13。历史测试记录见 [docs/指令遵循测试报告.md](docs/指令遵循测试报告.md)。
 
 ## 来源与许可
 
-| 技能 | 上游 |
-| --- | --- |
-| `grill-me`、`grilling`、`to-spec`、`to-tickets`、`tdd`、`handoff`、`retro`、`improve-codebase-architecture`、`domain-modeling`、`codebase-design`、`writing-for-agents`、`setup-matt-pocock-skills` | [mattpocock/skills](https://github.com/mattpocock/skills)，MIT，commit `dc4eb4d` |
-| `in-your-own-words`、`reframe`、`sharpen`、`create-verification-skill`、`bro`、`correct` | [cursor/plugins](https://github.com/cursor/plugins) 的 `pstack/skills`，`main` 分支 |
+本仓库是上游技能的**中文译本与整合**：
 
-这批文件是上游的**中文译本**，属于衍生作品。
+- [mattpocock/skills](https://github.com/mattpocock/skills)（MIT，commit `dc4eb4d`）：`grill-me`、`grilling`、`to-spec`、`to-tickets`、`tdd`、`handoff`、`retro`、`improve-codebase-architecture`、`domain-modeling`、`codebase-design`、`writing-for-agents`、`setup-matt-pocock-skills`。
+- [cursor/plugins](https://github.com/cursor/plugins) 的 `pstack/skills`：`in-your-own-words`、`reframe`、`sharpen`、`create-verification-skill`、`bro`、`correct`。
 
-**许可风险**：`cursor/plugins` 仓库根目录没有 LICENSE 文件，许可状态不明确。翻译不构成规避。这个仓库如果要公开发布，请先确认上游许可。
+**许可提醒**：`cursor/plugins` 当前没有仓库级 LICENSE 文件，许可状态不明确。翻译不改变上游许可要求；公开发布或再分发前，请先确认上游许可。
 
-## 翻译留下的已知取舍
+## 参与
 
-- `seam`、`tracer bullet`、`tight`、`mock`、`lint`、`snapshot` 等词保留英文，因为它们在中文技术语料里没有稳定对应概念，翻译会削弱作为锚点的作用；`branch` 译为「分支」，因为它在中文有标准译名。
-- 翻译时优先选用**中文技术语料里的现成概念**作为锚点。验收阶段因先验方向错误而改过的词：`判断题`→`判断性决策`（原词先验是考试是非题）、`冷读`→`零上下文地读`（原词先验是冷读术）、`句柄`→`定位符`（原词先验是 OS 句柄）、`去抖动`→`防抖`、`控制技能`→`操控技能`、`配方`→`操作步骤`、`幸存`→`留存`。
-- `create-verification-skill` 的四个 H2（`Sub-features`、`How to get to it (user POV)`、`Driving it with <harness>`、`Gotchas`）保留英文，因为 SKILL.md 把它们当字面字符串引用。
-- `improve-codebase-architecture` 报告里要求「严格使用」的架构词汇表保留英文，因为它的真源是英文的 `/codebase-design` 技能。
-- `to-spec` 的模板占位符 `<actor>`、`<feature>`、`<benefit>` 译成了 `<角色>`、`<功能>`、`<收益>`，其余 XML 标签名保留英文。
-- 规格小节标题（`问题陈述`、`解决方案`、`用户故事` 等）译成了中文；工单字段名（`**What to build:**`、`**Blocked by:**`、`**Status:**`）保留英文，因为 `setup-matt-pocock-skills` 的模板文档按字面键引用它们。因此产物是中文正文加英文机器键的混合形态。
-
-## 加技能
-
-1. 建 `.dsh/skills/<name>/SKILL.md`，目录名必须是 kebab-case。
-2. frontmatter 写 `name`（与目录同名）和 `description`。
-3. 只让人触发就加 `disable-model-invocation: true`。
-4. 只让模型调用、不出现在 `/` 菜单，就加 `user-invocable: false`。
-5. 在本 README 的技能表里加一行。
-6. 跑 `node scripts/validate-skills.mjs`。
+- 发现技能调用失败、翻译偏差或依赖断裂：欢迎[开 Issue](https://github.com/Johnly1986/dsh-dev-skills/issues)。
+- 想加技能：在 `.dsh/skills/<name>/SKILL.md` 添加 frontmatter，在本 README 登记，然后运行 `node scripts/validate-skills.mjs`。
+- 如果这套工作流对你有用，欢迎[点个 Star](https://github.com/Johnly1986/dsh-dev-skills/stargazers)支持。
