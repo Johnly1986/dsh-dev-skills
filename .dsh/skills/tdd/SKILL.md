@@ -21,9 +21,9 @@ TDD 是红 → 绿循环。本技能是让这个循环产出值得保留的测�
 
 **只在预先约定的 seam 上测试。** 写任何测试之前，先写下被测的 seam 并与用户确认。未确认的 seam 上不写任何测试。你无法测试所有东西，所以提前约定 seam，正是让测试精力落在关键路径和复杂逻辑上、而不是落在每个边界情况上的办法。
 
-用 `ask_user_question` 一次弹出两个问题：`公共接口是什么`（自由回答）；`我们该测哪些 seam`（可多选）。把每个提议的 seam 作为选项，选项的说明写它能抓住什么、会漏掉什么；推荐项放在第一位并在标签末尾加 `(Recommended)`。
+用 `ask_user_question` 一次弹出两个问题：`公共接口是什么`（自由回答）；`我们该测哪些 seam`（可多选）。把每个提议的 seam 作为选项，选项的说明写它能抓住什么、会漏掉什么。
 
-当那个接口的形状本身有疑问时（module 有多深、seam 该在哪、interface 应该暴露什么），用 “codebase-design” 调用 Skill 工具来获取词汇。它是 module、interface、depth、seam、adapter、leverage 和 locality 这些术语的共享真源，它是一份供查阅的参考，不是一场要运行的会话。
+当那个 interface 的形状本身有疑问时（module 有多深、seam 该在哪、interface 应该暴露什么），用 “codebase-design” 调用 Skill 工具来获取词汇。它是 module、interface、depth、seam、adapter、leverage 和 locality 这些术语的共享真源，它是一份供查阅的参考，不是一场要运行的会话。
 
 ## 反模式
 

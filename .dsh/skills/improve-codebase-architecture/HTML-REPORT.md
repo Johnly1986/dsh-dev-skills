@@ -105,7 +105,7 @@ module 用带边框和标签的 `<div>`。箭头用绝对定位在相对容器�
 
 ## 语气
 
-平实的英文，简洁，但架构名词和动词直接取自 `/codebase-design` 技能。简洁不是漂移的借口。
+通俗平实的语言，简洁，但架构名词和动词直接取自 `/codebase-design` 技能。简洁不是漂移的借口。
 
 **严格使用：** module, interface, implementation, depth, deep, shallow, seam, adapter, leverage, locality。
 

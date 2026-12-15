@@ -44,7 +44,7 @@ disable-model-invocation: true
 
 - **文件**：涉及哪些文件/module
 - **问题**：当前架构为什么造成摩擦
-- **方案**：用平实的英文描述会改变什么
+- **方案**：用通俗平实的语言描述会改变什么
 - **收益**：用 locality 和 leverage 来解释，以及测试会如何改善
 - **前后对比图**：并排、自绘，展示原来的 shallow 和深化之后的样子
 - **推荐强度**：取 `Strong`、`Worth exploring`、`Speculative` 之一，渲染为徽章
