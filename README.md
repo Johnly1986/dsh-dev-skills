@@ -1,8 +1,8 @@
 # dsh-dev-skills
 
-**把一句模糊需求，推进成可验收的改动。**
+**把一句说不清的需求，做成能验收的改动。**
 
-给正在用 DeepSeek Harness（DSH）做真实开发的人：一套中文开发技能（18 个），覆盖需求澄清、写规格、拆工单、测试驱动实现、验证和交接。13 个技能可直接在 `/` 菜单调用，另外 5 个依赖技能由模型按需调用。
+你在用 DeepSeek Harness（DSH）写代码，这套中文技能（18 个）帮你把活儿干完整：先把需求问清楚，再写规格、拆工单，然后按测试驱动去实现、验证、交接。其中 13 个在 `/` 菜单里直接能用，另外 5 个是模型自己会调的依赖技能。
 
 ## 两条主线
 
@@ -32,58 +32,58 @@
 
 ## 快速开始
 
-把本仓库作为 DSH 工作区打开时，`.dsh/skills` 下的技能立即可用。想在所有项目里使用，安装到用户级（默认 `$DSH_HOME/skills`，否则 `~/.dsh/skills`）：
+把这个仓库当 DSH 工作区打开，`.dsh/skills` 里的技能马上就能用。想在所有项目里都能用，就装到用户级目录（默认 `$DSH_HOME/skills`，没有的话是 `~/.dsh/skills`）：
 
 ```bash
 node scripts/install-skills.mjs
 ```
 
-之后在 DSH 里输入 `/grill-me` 或下方技能清单中的任一命令。首次使用工程技能前，让 agent 执行 `setup-matt-pocock-skills`，配置当前仓库的 issue 跟踪器、分诊标签和领域文档。
+装完在 DSH 里输入 `/grill-me`，或者下面清单里的任意一个命令。头一回用工程技能之前，先让 agent 跑一下 `setup-matt-pocock-skills`，把当前仓库的 issue 跟踪器、分诊标签、领域文档配好。
 
-卸载或指定其他目录：
+不想用了，或者想装到别的地方：
 
 ```bash
 node scripts/install-skills.mjs --uninstall
 node scripts/install-skills.mjs --target <目录>
 ```
 
-## 为什么是这套
+## 为什么用这套
 
-- **完整链路**：技能之间有依赖关系；上游缺失的 5 个依赖技能已补齐，调用不会中途落空。
-- **DSH 原生交互**：访谈和确认通过 DSH 的 `ask_user_question` 弹框进行，需要你决策时不会被埋在正文里。
-- **中文且可校验**：正文和 `description` 已中文化，术语约定见 [docs/术语表.md](docs/术语表.md)；仓库自带安装和校验脚本。
+- **不会干到一半卡住**：技能之间会互相调用，技能链里会用到的 5 个依赖技能都补齐了。
+- **该你拍板的时候直接弹出来**：访谈和确认走 DSH 的 `ask_user_question` 弹框，不用在正文里翻。
+- **中文，而且能自己检查**：正文和 `description` 都是中文，术语怎么翻统一写在 [docs/术语表.md](docs/术语表.md)；仓库自带安装和校验脚本。
 
 ## 技能清单
 
-`/` 菜单中的 13 个技能（`tdd` 也可由模型调用）：
+`/` 菜单里的 13 个（`tdd` 模型也能自己调）：
 
 | 技能 | 作用 |
 | --- | --- |
-| `in-your-own-words` | 复述目标，确认理解 |
-| `grill-me` | 持续追问，把计划或设计问清楚 |
-| `reframe` | 用专业术语重写需求描述 |
-| `sharpen` | 把任务做深并重写提示词 |
-| `to-spec` | 把已讨论内容整理成正式规格 |
-| `to-tickets` | 拆成有阻塞边的 tracer-bullet 工单 |
-| `create-verification-skill` | 生成项目本地的真实功能验证技能 |
-| `tdd` | 测试驱动开发（红-绿-重构） |
-| `handoff` | 整理交接材料，交给下一个 agent |
-| `bro` | 用平实的人话复述上一条消息 |
-| `correct` | 把反复犯的错变成强制约束 |
-| `retro` | 复盘会话，改善环境和方法 |
-| `improve-codebase-architecture` | 寻找代码深化机会并讨论重构 |
+| `in-your-own-words` | 用自己的话复述目标，确认没理解错 |
+| `grill-me` | 一直追问，把计划或设计问清楚 |
+| `reframe` | 用专业说法重写需求描述 |
+| `sharpen` | 把任务做深，并重写提示词 |
+| `to-spec` | 把聊清楚的内容整理成正式规格 |
+| `to-tickets` | 拆成有前后依赖的工单（tracer bullet） |
+| `create-verification-skill` | 给项目生成一套能反复跑的真实功能验证 |
+| `tdd` | 测试驱动开发：先红、再绿、再重构 |
+| `handoff` | 整理交接材料，让下一个 agent 能接着干 |
+| `bro` | 用大白话把上一条回复再说一遍 |
+| `correct` | 把老犯的错变成硬性约束 |
+| `retro` | 复盘这次会话，改善以后的环境和方法 |
+| `improve-codebase-architecture` | 找出代码里值得重构的地方，一起讨论方向 |
 
-### 依赖技能（模型调用，不出现在 `/` 菜单）
+### 依赖技能（模型自己调，不在 `/` 菜单里）
 
 | 技能 | 作用 |
 | --- | --- |
-| `grilling` | 访谈原语：设计树、前沿、轮次、事实与决策分工 |
-| `domain-modeling` | 打磨领域模型、词汇表与 ADR |
-| `codebase-design` | deep module 设计词汇：module / interface / depth / seam / adapter / leverage / locality |
-| `setup-matt-pocock-skills` | 配置 issue 跟踪器、分诊标签和领域文档 |
-| `writing-for-agents` | 写 agent 技能与文档的方法论 |
+| `grilling` | 访谈原语：设计树、前沿、轮次；事实 agent 去查，决策留给你 |
+| `domain-modeling` | 打磨领域模型、词汇表和 ADR |
+| `codebase-design` | deep module 那套设计词汇：module / interface / depth / seam / adapter / leverage / locality |
+| `setup-matt-pocock-skills` | 配置 issue 跟踪器、分诊标签、领域文档 |
+| `writing-for-agents` | 怎么给 agent 写技能和文档 |
 
-`grill-me` 是 `grilling` 的薄包装，自身不含访谈逻辑。5 个依赖技能不需要手动输入 `/`，由模型在需要时调用。
+`grill-me` 只是 `grilling` 的一层壳，自己不带访谈逻辑。这 5 个不用你手输 `/`，模型需要时会自己调。
 
 ## 验证
 
@@ -91,19 +91,19 @@ node scripts/install-skills.mjs --target <目录>
 node scripts/validate-skills.mjs
 ```
 
-检查 frontmatter、命名、描述长度、调用策略和 README 索引，并确认 `/` 菜单技能数为 13。历史测试记录见 [docs/指令遵循测试报告.md](docs/指令遵循测试报告.md)。
+它会检查 frontmatter、命名、描述长度、调用策略、README 索引，并确认 `/` 菜单里是 13 个。以前的测试记录在 [docs/指令遵循测试报告.md](docs/指令遵循测试报告.md)。
 
 ## 来源与许可
 
-本仓库是上游技能的**中文译本与整合**：
+这个仓库是上游技能的**中文译本，加上整合**：
 
 - [mattpocock/skills](https://github.com/mattpocock/skills)（MIT，commit `dc4eb4d`）：`grill-me`、`grilling`、`to-spec`、`to-tickets`、`tdd`、`handoff`、`retro`、`improve-codebase-architecture`、`domain-modeling`、`codebase-design`、`writing-for-agents`、`setup-matt-pocock-skills`。
 - [cursor/plugins](https://github.com/cursor/plugins) 的 `pstack/skills`：`in-your-own-words`、`reframe`、`sharpen`、`create-verification-skill`、`bro`、`correct`。
 
-**许可提醒**：`cursor/plugins` 当前没有仓库级 LICENSE 文件，许可状态不明确。翻译不改变上游许可要求；公开发布或再分发前，请先确认上游许可。
+**许可提醒**：`cursor/plugins` 现在没有仓库级 LICENSE 文件，许可状态不清楚。翻译不改变上游的许可要求；公开发布或再分发之前，请先确认上游许可。
 
 ## 参与
 
-- 发现技能调用失败、翻译偏差或依赖断裂：欢迎[开 Issue](https://github.com/Johnly1986/dsh-dev-skills/issues)。
-- 想加技能：在 `.dsh/skills/<name>/SKILL.md` 添加 frontmatter，在本 README 登记，然后运行 `node scripts/validate-skills.mjs`。
-- 如果这套工作流对你有用，欢迎[点个 Star](https://github.com/Johnly1986/dsh-dev-skills/stargazers)支持。
+- 技能调不起来、翻译有偏差、依赖断了：欢迎[提 Issue](https://github.com/Johnly1986/dsh-dev-skills/issues)。
+- 想加技能：在 `.dsh/skills/<name>/SKILL.md` 写好 frontmatter，在本 README 登记一行，然后跑 `node scripts/validate-skills.mjs`。
+- 这套流程对你有用的话，欢迎[点个 Star](https://github.com/Johnly1986/dsh-dev-skills/stargazers)支持。
