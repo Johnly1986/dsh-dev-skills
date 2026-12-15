@@ -28,7 +28,7 @@ DeepSeek Harness（DSH）开发工作流技能精选，这套技能帮你把项�
   /improve-codebase-architecture  找架构改进点并讨论方向
 
 需求设计
-……
+  ……
 ```
 
 ## 快速开始
