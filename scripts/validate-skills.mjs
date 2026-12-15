@@ -111,6 +111,7 @@ const user = skills.filter((s) => s.userInvocable).map((s) => s.name)
 console.log(`仓库: ${repoRoot}`)
 console.log(`技能数: ${skills.length}`)
 console.log(`模型可触发: ${model.join(', ') || '(无)'}`)
+console.log(`用户菜单可触发 (${user.length}): ${user.join(', ') || '(无)'}`)
 console.log(`仅用户触发: ${user.filter((n) => !model.includes(n)).join(', ') || '(无)'}`)
 
 if (notes.length) {
