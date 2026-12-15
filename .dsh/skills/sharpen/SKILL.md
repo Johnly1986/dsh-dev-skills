@@ -1,6 +1,6 @@
 ---
 name: sharpen
-description: "把任务做深并重写提示词"
+description: "妄想式提示，XXXXXXXXXXXX"
 disable-model-invocation: true
 ---
 
