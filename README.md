@@ -136,7 +136,6 @@ dsh-dev-skills/
 │   └── install-skills.mjs
 ├── docs/
 │   ├── 术语表.md
-│   ├── 翻译质量审查报告.md
 │   └── 指令遵循测试报告.md
 └── README.md
 ```
