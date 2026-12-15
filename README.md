@@ -38,10 +38,9 @@ DeepSeek Harness（DSH）开发技能，这套技能帮你把活儿干完整：�
 node scripts/install-skills.mjs
 ```
 
-或
+或 DeepSeek Harness 会话中输入
 
 ```bash
-// 会话里告诉输入
 安装 skills ，仓库地址：https://github.com/Johnly1986/dsh-dev-skills
 ```
 
