@@ -1,0 +1,20 @@
+{
+  "in-your-own-words": "需求复述",
+  "grill-me": "需求访谈",
+  "reframe": "专业复述",
+  "sharpen": "需求挖掘",
+  "to-spec": "规格整理",
+  "to-tickets": "工单拆分",
+  "create-verification-skill": "验证技能",
+  "tdd": "测试驱动开发",
+  "handoff": "会话交接",
+  "bro": "大白话复述",
+  "correct": "构建护栏",
+  "retro": "会话复盘",
+  "improve-codebase-architecture": "架构探索",
+  "grilling": "轮次访谈",
+  "domain-modeling": "领域建模",
+  "codebase-design": "深模块设计",
+  "setup-matt-pocock-skills": "工程环境配置",
+  "writing-for-agents": "agent 文档写作"
+}

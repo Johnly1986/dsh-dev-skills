@@ -108,6 +108,35 @@ if (existsSync(readmePath)) {
   problems.push('README.md 不存在')
 }
 
+// 菜单技能必须有中文显示名；安装脚本会把这份映射写入 DSH 客户端。
+const labelsPath = join(repoRoot, 'scripts', 'skill-labels.json')
+if (!existsSync(labelsPath)) {
+  problems.push('scripts/skill-labels.json 不存在')
+} else {
+  let labels
+  try {
+    labels = JSON.parse(readFileSync(labelsPath, 'utf8'))
+  } catch (error) {
+    problems.push(`scripts/skill-labels.json 解析失败: ${error.message}`)
+  }
+  if (labels !== undefined && (labels === null || typeof labels !== 'object' || Array.isArray(labels))) {
+    problems.push('scripts/skill-labels.json 必须是 JSON 对象')
+    labels = undefined
+  }
+  if (labels !== undefined) {
+    for (const skill of skills.filter((s) => s.userInvocable)) {
+      if (typeof labels[skill.name] !== 'string' || labels[skill.name].trim() === '') {
+        problems.push(`scripts/skill-labels.json: 缺少 ${skill.name} 的中文显示名`)
+      }
+    }
+    for (const key of Object.keys(labels)) {
+      if (!skills.some((s) => s.name === key)) {
+        notes.push(`scripts/skill-labels.json: ${key} 不是当前技能`)
+      }
+    }
+  }
+}
+
 const model = skills.filter((s) => s.modelInvocable).map((s) => s.name)
 const user = skills.filter((s) => s.userInvocable).map((s) => s.name)
 

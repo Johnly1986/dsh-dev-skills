@@ -42,6 +42,8 @@ node scripts/install-skills.mjs
 安装 skills ，仓库地址：https://github.com/Johnly1986/dsh-dev-skills
 ```
 
+安装技能时，脚本默认会把中文菜单显示名写入本机 DSH 客户端（`/` 菜单显示中文名，实际命令仍是英文 id）。在 DSH 会话中运行会自动使用 `DSH_INSTALL_DIR`；普通终端找不到时加 `--dsh-dir <DSH_INSTALL_DIR>`，不想改 DSH 客户端就加 `--skip-ui-labels`。DSH 升级后如果菜单又变回英文，重跑脚本或执行 `node scripts/apply-skill-labels.mjs`。
+
 装完在 DSH 里打开 `/` 菜单，选择「需求访谈」开始；也可以直接输入 `/grill-me`。头一回用工程技能之前，先让 agent 跑一下 `setup-matt-pocock-skills`，把当前仓库的 issue 跟踪器、分诊标签、领域文档配好。
 
 不想用了，或者想装到别的地方：
@@ -83,7 +85,7 @@ node scripts/install-skills.mjs --target <目录>
 node scripts/validate-skills.mjs
 ```
 
-它会检查 frontmatter、命名、描述长度、调用策略、README 索引，并确认 `/` 菜单里是 13 个。以前的测试记录在 [docs/指令遵循测试报告.md](docs/指令遵循测试报告.md)。
+它会检查 frontmatter、命名、描述长度、调用策略、README 索引和中文菜单显示名映射，并确认 `/` 菜单里是 13 个。以前的测试记录在 [docs/指令遵循测试报告.md](docs/指令遵循测试报告.md)。
 
 ## 来源与许可
 
