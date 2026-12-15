@@ -10,7 +10,7 @@ disable-model-invocation: true
 
 ## 1. 访谈仓库，而不是用户
 
-从代码库回答这些问题，只在无法观察时才询问用户：
+从代码库回答这些问题，只在无法观察时才用 `ask_user_question` 询问用户：
 
 - **接触面：** 用户实际接触的是什么？Web UI、CLI/TUI、桌面应用、API、移动应用、库？一个仓库可以有多个；选出主要的那个，并记下其余的。
 - **运行：** 应用在本地如何启动？优先用仓库自己写明的开发命令（package scripts、Makefile、README quickstart）。记下端口、环境变量、种子数据、鉴权。

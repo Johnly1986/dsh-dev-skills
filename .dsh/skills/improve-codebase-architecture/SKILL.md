@@ -57,7 +57,7 @@ disable-model-invocation: true
 
 完整的 HTML 脚手架、图表模式和样式指南见 [HTML-REPORT.md](HTML-REPORT.md)。
 
-此阶段不要提出 interface。文件写好后，问用户：“你想探讨其中哪一个？”
+此阶段不要提出 interface。文件写好后，用 `ask_user_question` 问用户：“你想探讨其中哪一个？”把报告里的各候选项标题作为选项，首选推荐放在第一位并在标签末尾加 `(Recommended)`。
 
 ### 3. grilling 循环
 
@@ -67,5 +67,5 @@ disable-model-invocation: true
 
 - **用 `GLOSSARY.md` 里没有的概念给深化后的 module 命名？** 把这个术语加进 `GLOSSARY.md`。文件不存在就按需创建。
 - **在对话中把一个模糊术语打磨清楚了？** 当场更新 `GLOSSARY.md`。
-- **用户否掉了候选项，而且理由足够关键？** 提议写一份 ADR，这样表述：*“要我把这个记成 ADR，免得以后的架构评审再提一遍吗？”* 只有当未来的探索者确实需要这个理由来避免重复提议同一件事时才提议；跳过那些一次性的理由（“现在不值得”）和不言自明的理由。
+- **用户否掉了候选项，而且理由足够关键？** 用 `ask_user_question` 提议写一份 ADR：*“要我把这个记成 ADR，免得以后的架构评审再提一遍吗？”* 只有当未来的探索者确实需要这个理由来避免重复提议同一件事时才提议；跳过那些一次性的理由（“现在不值得”）和不言自明的理由。
 - **想为深化后的 module 探索替代 interface？** 用 “codebase-design” 调用 Skill 工具，使用它的 design-it-twice 并行子 agent 模式。

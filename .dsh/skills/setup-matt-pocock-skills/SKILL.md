@@ -12,7 +12,7 @@ user-invocable: false
 - **分诊标签**：五个标准分诊角色所使用的字符串
 - **领域文档**：`GLOSSARY.md` 和 ADR 存放在哪里，以及读取它们的消费方规则
 
-这是一个由提示驱动的技能，不是确定性脚本。先探索、呈现你发现的内容、与用户确认，然后写入。
+这是一个由提示驱动的技能，不是确定性脚本。先探索、呈现你发现的内容、用 `ask_user_question` 与用户确认，然后写入。
 
 ## 流程
 
@@ -31,36 +31,34 @@ user-invocable: false
 
 ### 2. 呈现发现并提问
 
-总结哪些存在、哪些缺失。然后按顺序处理各个部分。一个部分，一个回答，然后是下一个。
+总结哪些存在、哪些缺失。然后按顺序处理各个部分：每个部分用 `ask_user_question` 弹框提问，得到回答后再进入下一个。
 
-每个部分先给出推荐答案，让用户用一个词就能接受。只有当选择确实有分支时才给一行说明；当探索已经把它定下来时，整个跳过该部分（`triage` 未安装时的 B 部分，只有一个限界上下文时的 C 部分）。
+每个部分先给出推荐答案：把它作为第一个选项，标签末尾加 `(Recommended)`，让用户点一下就能接受。只有当选择确实有分支时才在选项的 `description` 里给一行说明；当探索已经把它定下来时，整个跳过该部分（`triage` 未安装时的 B 部分，只有一个限界上下文时的 C 部分）。
 
 **A 部分：issue 跟踪器。**
 
 > 说明：“issue 跟踪器”是这个仓库的 issue 存放的地方。`to-tickets`、`triage` 和 `to-spec` 这类技能从它读取、向它写入。它们需要知道是调用 `gh issue create`、在 `.scratch/` 下写一个 markdown 文件，还是遵循你描述的其他工作流。选你实际为这个仓库跟踪工作的地方。
 
-默认姿态：这些技能是为 GitHub 设计的。如果某个 `git remote` 指向 GitHub，就提议它。如果某个 `git remote` 指向 GitLab（`gitlab.com` 或自托管主机），就提议 GitLab。否则（或者用户更愿意），提供：
+默认姿态：这些技能是为 GitHub 设计的。如果某个 `git remote` 指向 GitHub，就提议它。如果某个 `git remote` 指向 GitLab（`gitlab.com` 或自托管主机），就提议 GitLab。否则（或者用户更愿意），提供以下选项。用 `ask_user_question` 问用户要哪一种 issue 跟踪器；按默认姿态把推荐选项放在第一位，并在标签末尾加 `(Recommended)`；条目的说明作为选项的 `description`：
 
 - **GitHub**：issue 存放在仓库的 GitHub Issues 里（使用 `gh` CLI）
 - **GitLab**：issue 存放在仓库的 GitLab Issues 里（使用 [`glab`](https://gitlab.com/gitlab-org/cli) CLI）
 - **本地 markdown**：issue 以文件形式存放在本仓库的 `.scratch/<feature>/` 下（适合单人项目或没有 remote 的仓库）
-- **其他**（Jira、Linear 等）：请用户用一段话描述工作流；技能会把它记为自由格式的文字描述
+- **其他**（Jira、Linear 等）：用 `ask_user_question` 请用户用一段话描述工作流；技能会把它记为自由格式的文字描述
 
 把这个选择记录在 `docs/agents/issue-tracker.md` 里。GitHub 和 GitLab 模板带一个 “PRs as a request surface” 标志，默认为**关**。保持它关闭：想让外部 PR 进入分诊队列的用户之后可以在文件里翻转这个标志。
 
-GitHub 或 GitLab 跟踪器需要一个可达的仓库。当用户选了其中一个而没有 `git remote` 指向该主机时，向他们要仓库 URL 并接好（需要的话先 `git init`，再 `git remote add origin <url>`），然后再往下走。完成标准：在这个目录里 `gh repo view` / `glab repo view` 能打印出该项目；如果不能，停下来告诉用户缺了什么。
+GitHub 或 GitLab 跟踪器需要一个可达的仓库。当用户选了其中一个而没有 `git remote` 指向该主机时，用 `ask_user_question` 向用户要仓库 URL 并接好（需要的话先 `git init`，再 `git remote add origin <url>`），然后再往下走。完成标准：在这个目录里 `gh repo view` / `glab repo view` 能打印出该项目；如果不能，停下来告诉用户缺了什么。
 
 **B 部分：分诊标签词汇。** 如果 `triage` 技能未安装（探索已经告诉你），整个跳过这一部分，因为未安装的技能不需要标签。
 
-如果它已安装，只问一个问题：
-
-> 你想保留默认的分诊标签吗？（推荐：**是**）
+如果它已安装，只用 `ask_user_question` 问一个问题：“你想保留默认的分诊标签吗？”两个选项是 `是 (Recommended)` 和 `否`。
 
 默认值是五个标准角色，每个标签字符串等于它的名字：`needs-triage`、`needs-info`、`ready-for-agent`、`ready-for-human`、`wontfix`。选**是**时，原样写入。只有当用户说不时——通常是因为他们的跟踪器已经用了别的名字（例如用 `bug:triage` 表示 `needs-triage`）——才收集这些覆盖项，让 `triage` 应用已有标签而不是创建重复的标签。
 
 **C 部分：领域文档。** 默认选**单上下文**（仓库根目录下一个 `GLOSSARY.md` + `docs/adr/`）。这适合几乎每个仓库；不用问就写。
 
-只有当探索发现多个限界上下文时，才提供**多上下文**（一个根 `GLOSSARY-MAP.md` 指向各上下文的 `GLOSSARY.md` 文件）。然后确认他们想要哪种布局。
+只有当探索发现多个限界上下文时，才提供**多上下文**（一个根 `GLOSSARY-MAP.md` 指向各上下文的 `GLOSSARY.md` 文件）。然后用 `ask_user_question` 确认他们想要哪种布局：把单上下文放在第一位并标 `(Recommended)`，多上下文作为另一个选项。
 
 ### 3. 确认并编辑
 
@@ -77,7 +75,7 @@ GitHub 或 GitLab 跟踪器需要一个可达的仓库。当用户选了其中�
 
 - 如果 `CLAUDE.md` 存在，编辑它。
 - 否则如果 `AGENTS.md` 存在，编辑它。
-- 如果两者都不存在，问用户要创建哪一个；不要替他们选。
+- 如果两者都不存在，用 `ask_user_question` 问用户要创建哪一个（选项 `CLAUDE.md` 和 `AGENTS.md`，不要标推荐）；不要替他们选。
 
 当 `CLAUDE.md` 已经存在时，绝不创建 `AGENTS.md`（反之亦然）；总是编辑已经存在的那个。
 
