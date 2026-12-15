@@ -1,6 +1,6 @@
 ---
 name: to-tickets
-description: 把计划、规格或当前对话拆成一组 tracer-bullet 工单，每张工单声明自己的阻塞边，并发布到已配置的跟踪器（本地是每张工单一个文件、阻塞边以文本形式写入；真实跟踪器上则用原生阻塞链接）。
+description: "拆成有阻塞边的 tracer-bullet 工单"
 disable-model-invocation: true
 ---
 

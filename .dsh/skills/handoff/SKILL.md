@@ -1,6 +1,6 @@
 ---
 name: handoff
-description: 把当前对话压缩成一份交接文档，交给另一个 agent 接手。
+description: "整理交接材料，交给下一个 agent"
 argument-hint: "下一个会话要用来做什么？"
 disable-model-invocation: true
 ---

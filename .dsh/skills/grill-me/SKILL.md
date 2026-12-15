@@ -1,6 +1,6 @@
 ---
 name: grill-me
-description: 一场不留情面的质询式访谈，用来打磨计划或设计。
+description: "质询式访谈，打磨计划或设计"
 disable-model-invocation: true
 ---
 

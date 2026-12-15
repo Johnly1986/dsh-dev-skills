@@ -1,6 +1,6 @@
 ---
 name: to-spec
-description: "把当前对话变成一份规格并发布到项目 issue 跟踪器：不访谈，只综合你已经讨论过的内容。"
+description: "把已讨论内容整理成规格"
 disable-model-invocation: true
 ---
 

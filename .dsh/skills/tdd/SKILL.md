@@ -1,6 +1,6 @@
 ---
 name: tdd
-description: 测试驱动开发。在用户想以测试优先的方式构建功能或修复缺陷、提到 “red-green-refactor”、或想要集成测试时使用。
+description: "测试驱动开发（红-绿-重构）"
 ---
 
 # 测试驱动开发

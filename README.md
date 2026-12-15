@@ -97,7 +97,7 @@ node scripts/install-skills.mjs --target <目录>
 node scripts/validate-skills.mjs
 ```
 
-检查 frontmatter、命名、描述长度、调用策略、README 索引是否一致，并打印用户菜单技能（当前应为 13 个）。DSH 不认识的 frontmatter 键只提示，不算失败。
+检查 frontmatter、命名、描述长度、调用策略、README 索引是否一致，并打印用户菜单技能（当前应为 13 个）。DSH 不认识的 frontmatter 键只提示，不算失败；`description` 超过 24 字符会提示（摘要目标约 20 字符）。
 
 翻译时用来比对结构：
 

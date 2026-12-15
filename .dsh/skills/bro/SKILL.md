@@ -1,6 +1,6 @@
 ---
 name: bro
-description: 用平实的人话复述上一条消息，不带行话。
+description: "用平实的人话复述上一条消息，不带行话。"
 disable-model-invocation: true
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: reframe
-description: "教操作者用专业术语来称呼他们正在做的东西，借用相邻领域解决同一问题时用的词，然后用这些词重写他们的描述。用于 /reframe。"
+description: "用专业术语重写需求描述"
 disable-model-invocation: true
 ---
 

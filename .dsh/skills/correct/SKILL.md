@@ -1,6 +1,6 @@
 ---
 name: correct
-description: "找出 agent 在这个仓库里反复犯的错误，并让每一个都不可能发生。先试架构，再试类型，再加一条报错能指出修法的 lint，然后是测试，最后才写文档。证明每一项检查都会在一个真实的历史错误上失败。每当操作者纠正你时，就重做一遍。用于 /correct。"
+description: "把反复犯的错变成强制约束"
 disable-model-invocation: true
 ---
 

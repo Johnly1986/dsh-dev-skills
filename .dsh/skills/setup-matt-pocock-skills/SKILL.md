@@ -1,6 +1,6 @@
 ---
 name: setup-matt-pocock-skills
-description: "为工程技能配置本仓库：设置它的 issue 跟踪器、分诊标签词汇和领域文档布局。在首次使用其他工程技能之前运行一次。"
+description: "配置跟踪器、分诊标签与领域文档"
 user-invocable: false
 ---
 

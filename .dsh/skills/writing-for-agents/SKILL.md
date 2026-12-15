@@ -1,6 +1,6 @@
 ---
 name: writing-for-agents
-description: 为 agent 写文档。在创建或编辑技能、或修改 AGENTS.md 或 CLAUDE.md 时使用。
+description: "写 agent 技能与文档的方法论"
 user-invocable: false
 ---
 

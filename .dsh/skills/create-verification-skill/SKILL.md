@@ -1,6 +1,6 @@
 ---
 name: create-verification-skill
-description: "生成一个项目本地的验证技能，以用户的方式驱动你的应用——任何语言、框架或平台。用于 /create-verification-skill、“为这个仓库做一个操控技能”，或在项目没有脚本化的方式来证明 UI/CLI/服务行为时使用。"
+description: "生成项目本地的真实功能验证技能"
 disable-model-invocation: true
 ---
 

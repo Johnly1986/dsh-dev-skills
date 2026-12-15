@@ -1,6 +1,6 @@
 ---
 name: grilling
-description: "不留情面地追问用户关于计划、决策或想法的问题。当用户想压力测试自己的思路，或使用任何 ‘grill’ 触发短语时使用。"
+description: "压力测试计划与决策，逐轮追问"
 user-invocable: false
 ---
 

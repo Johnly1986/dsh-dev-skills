@@ -12,6 +12,7 @@ const NAME_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 const ALLOWED = new Set(['name', 'description', 'whenToUse', 'metadata', 'disable-model-invocation', 'user-invocable'])
 const BOOL = new Set(['true', 'false', 'yes', 'no', 'on', 'off', '1', '0'])
 const MAX_DESCRIPTION = 500
+const SUMMARY_TARGET = 24
 
 function parseFrontmatter(text) {
   const match = text.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/)
@@ -86,6 +87,8 @@ for (const entry of readdirSync(skillsRoot).sort()) {
   if (!description.trim()) problems.push(`${entry}: 缺少 description`)
   else if (description.length > MAX_DESCRIPTION) {
     problems.push(`${entry}: description 有 ${description.length} 字符，超过 ${MAX_DESCRIPTION}`)
+  } else if (description.length > SUMMARY_TARGET) {
+    notes.push(`${entry}: description 有 ${description.length} 字符，摘要建议控制在 20 字符左右`)
   }
   if (!body.trim()) problems.push(`${entry}: 正文为空`)
   const modelInvocable = !asBool(data['disable-model-invocation'], 'disable-model-invocation', problems, entry, false)

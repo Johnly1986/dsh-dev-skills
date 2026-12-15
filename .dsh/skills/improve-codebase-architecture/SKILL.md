@@ -1,6 +1,6 @@
 ---
 name: improve-codebase-architecture
-description: 扫描代码库寻找深化机会，以可视化 HTML 报告的形式呈现，然后对你选中的候选项进行追问。
+description: "寻找代码深化机会并讨论重构"
 disable-model-invocation: true
 ---
 
