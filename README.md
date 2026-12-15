@@ -8,7 +8,7 @@
 
 共 **18 个**技能：13 个按规划移植，另加 5 个用来补齐上游的依赖链——`grilling`、`codebase-design`、`domain-modeling`、`writing-for-agents`、`setup-matt-pocock-skills`。没有它们，多个技能会在中途调用不存在的技能而空转。最初的 `no-prose` 及其依赖 `principle-encode-lessons-in-structure` 已移除；`poteto-mode` 从未引入。
 
-`/` 技能菜单只显示这 13 个规划技能。5 个依赖技能带 `user-invocable: false`，不出现在菜单里，仍可由模型通过 `skill` 工具调用。需要配置本仓库时，直接让 agent 调用 `setup-matt-pocock-skills`。
+本仓库中这 13 个规划技能对用户可见；5 个依赖技能带 `user-invocable: false`，不出现在 `/` 菜单里，仍可由模型通过 `skill` 工具调用。DSH 自带的系统技能不在本仓库内；本机已另行把它们从 `/` 菜单隐藏，让菜单只剩这 13 个。需要配置本仓库时，直接让 agent 调用 `setup-matt-pocock-skills`。
 
 ## 两条主线
 
